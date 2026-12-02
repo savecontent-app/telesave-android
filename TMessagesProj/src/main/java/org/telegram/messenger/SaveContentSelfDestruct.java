@@ -180,6 +180,38 @@ public class SaveContentSelfDestruct implements NotificationCenter.NotificationC
                 }
                 // Voice and other files stay in the SaveContent folder (sc_export).
                 FileLog.d("SaveContent self-destruct saved " + out.getName() + " from dialog " + m.getDialogId());
+                keepInChat(m, out);
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        });
+    }
+
+    /**
+     * Turns the view-once / timed message into a normal one, in place: clears the
+     * timer and points it at the saved file, so it shows in the chat as an ordinary
+     * photo/video instead of a blurred "view once" bubble. Regular chats only —
+     * secret-chat messages are left as they are (the copy is in the gallery).
+     */
+    private void keepInChat(MessageObject m, File plain) {
+        if (m.messageOwner instanceof TLRPC.TL_message_secret) {
+            return;
+        }
+        if (plain == null || !plain.exists() || plain.length() == 0) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                TLRPC.Message msg = m.messageOwner;
+                if (msg.media != null) {
+                    msg.media.ttl_seconds = 0;
+                }
+                msg.ttl = 0;
+                msg.attachPath = plain.getAbsolutePath();
+                m.attachPathExists = true;
+                m.mediaExists = true;
+                MessagesStorage.getInstance(account).replaceMessageIfExists(msg, null, null, true);
+                FileLog.d("SaveContent once: kept in chat id=" + m.getId());
             } catch (Throwable e) {
                 FileLog.e(e);
             }
