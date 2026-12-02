@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">保護されたコンテンツを転送</string>
+    <string name="sc_fwd_count">投稿数: %1$d</string>
+    <string name="sc_fwd_size">サイズ: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ サーバー経由: SaveContent のサーバーがダウンロードとアップロードを行い、スマホの通信量はかかりません（ボットのプランにカウントされます）。</string>
+    <string name="sc_fwd_phone_info">📱 スマホから: スマホでファイルをダウンロードして再アップロードします。</string>
+    <string name="sc_fwd_server">⚡ サーバー経由</string>
+    <string name="sc_fwd_phone">📱 スマホから</string>
+    <string name="sc_srv_sending">⚡ サーバーに送信中…</string>
+    <string name="sc_srv_queued_saved">✅ サーバーが受け取りました。まもなく保存済みメッセージに届きます。</string>
+    <string name="sc_srv_queued_chat">✅ サーバーが受け取りました。まもなくチャットに届きます。</string>
+    <string name="sc_srv_link_first">🔗 先にアカウントをボットに連携してください。連携後すぐに転送が始まります。</string>
+    <string name="sc_srv_resume">✅ 連携しました。転送を開始します。</string>
+    <string name="sc_srv_fallback">↪️ サーバーで処理できませんでした（%1$s）。スマホから転送します。</string>
+    <string name="sc_srv_refused">⛔ サーバーに拒否されました（%1$s）。詳細はボットのチャットにあります。</string>
+    <string name="sc_phone_sending">⏳ 保護されたアイテムを %1$d 件送信中</string>
+    <string name="sc_byref_ok">✅ ダウンロードせずに送信しました</string>
+    <string name="sc_byref_refused">↪️ Telegram が直接送信を拒否しました（%1$s）。ファイルをダウンロードします。</string>
+    <string name="sc_type_unsupported">⚠️ この種類はまだ送信できません</string>
+    <string name="sc_photo_prepare_fail">⚠️ 写真を準備できませんでした</string>
+    <string name="sc_download_fail">⚠️ 保護されたファイルをダウンロードできずスキップしました</string>
+    <string name="sc_photo_saved">✅ 写真をギャラリーに保存しました</string>
+    <string name="sc_video_saved">✅ 動画をギャラリーに保存しました</string>
+</resources>

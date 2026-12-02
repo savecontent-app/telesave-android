@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Transférer un contenu protégé</string>
+    <string name="sc_fwd_count">Publications : %1$d</string>
+    <string name="sc_fwd_size">Taille : %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Par le serveur : les serveurs de SaveContent téléchargent et renvoient le fichier, votre téléphone n’utilise aucune donnée (compte dans votre forfait du bot).</string>
+    <string name="sc_fwd_phone_info">📱 Depuis le téléphone : votre téléphone télécharge le fichier puis le renvoie.</string>
+    <string name="sc_fwd_server">⚡ Par le serveur</string>
+    <string name="sc_fwd_phone">📱 Depuis le téléphone</string>
+    <string name="sc_srv_sending">⚡ Envoi au serveur…</string>
+    <string name="sc_srv_queued_saved">✅ Le serveur l’a reçu. Il arrivera bientôt dans vos messages enregistrés.</string>
+    <string name="sc_srv_queued_chat">✅ Le serveur l’a reçu. Il arrivera bientôt dans la discussion.</string>
+    <string name="sc_srv_link_first">🔗 Associez d’abord votre compte au bot. Le transfert démarrera juste après.</string>
+    <string name="sc_srv_resume">✅ Compte associé. Votre transfert démarre maintenant.</string>
+    <string name="sc_srv_fallback">↪️ Le serveur n’a pas pu le faire (%1$s). Transfert depuis le téléphone.</string>
+    <string name="sc_srv_refused">⛔ Le serveur a refusé (%1$s). Les détails sont dans la discussion du bot.</string>
+    <string name="sc_phone_sending">⏳ Envoi de %1$d élément(s) protégé(s)</string>
+    <string name="sc_byref_ok">✅ Envoyé sans téléchargement</string>
+    <string name="sc_byref_refused">↪️ Telegram a refusé l’envoi direct (%1$s). Téléchargement du fichier.</string>
+    <string name="sc_type_unsupported">⚠️ Ce type ne peut pas encore être envoyé</string>
+    <string name="sc_photo_prepare_fail">⚠️ Impossible de préparer la photo</string>
+    <string name="sc_download_fail">⚠️ Un fichier protégé n’a pas pu être téléchargé et a été ignoré</string>
+    <string name="sc_photo_saved">✅ Photo enregistrée dans la galerie</string>
+    <string name="sc_video_saved">✅ Vidéo enregistrée dans la galerie</string>
+</resources>

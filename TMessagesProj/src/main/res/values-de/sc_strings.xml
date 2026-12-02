@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Geschützte Inhalte weiterleiten</string>
+    <string name="sc_fwd_count">Beiträge: %1$d</string>
+    <string name="sc_fwd_size">Größe: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Über den Server: Die SaveContent-Server laden die Datei herunter und wieder hoch, dein Handy verbraucht keine Daten (zählt zu deinem Plan im Bot).</string>
+    <string name="sc_fwd_phone_info">📱 Vom Handy: Dein Handy lädt die Datei herunter und wieder hoch.</string>
+    <string name="sc_fwd_server">⚡ Über den Server</string>
+    <string name="sc_fwd_phone">📱 Vom Handy</string>
+    <string name="sc_srv_sending">⚡ Wird an den Server gesendet…</string>
+    <string name="sc_srv_queued_saved">✅ Der Server hat es. Es kommt gleich in deinen gespeicherten Nachrichten an.</string>
+    <string name="sc_srv_queued_chat">✅ Der Server hat es. Es kommt gleich im Chat an.</string>
+    <string name="sc_srv_link_first">🔗 Verknüpfe zuerst dein Konto mit dem Bot. Die Weiterleitung startet direkt danach.</string>
+    <string name="sc_srv_resume">✅ Konto verknüpft. Deine Weiterleitung startet jetzt.</string>
+    <string name="sc_srv_fallback">↪️ Der Server konnte es nicht (%1$s). Weiterleitung vom Handy.</string>
+    <string name="sc_srv_refused">⛔ Der Server hat abgelehnt (%1$s). Details im Bot-Chat.</string>
+    <string name="sc_phone_sending">⏳ %1$d geschützte Elemente werden gesendet</string>
+    <string name="sc_byref_ok">✅ Ohne Herunterladen gesendet</string>
+    <string name="sc_byref_refused">↪️ Telegram hat das direkte Senden abgelehnt (%1$s). Datei wird heruntergeladen.</string>
+    <string name="sc_type_unsupported">⚠️ Dieser Typ kann noch nicht gesendet werden</string>
+    <string name="sc_photo_prepare_fail">⚠️ Foto konnte nicht vorbereitet werden</string>
+    <string name="sc_download_fail">⚠️ Eine geschützte Datei konnte nicht geladen werden und wurde übersprungen</string>
+    <string name="sc_photo_saved">✅ Foto in der Galerie gespeichert</string>
+    <string name="sc_video_saved">✅ Video in der Galerie gespeichert</string>
+</resources>

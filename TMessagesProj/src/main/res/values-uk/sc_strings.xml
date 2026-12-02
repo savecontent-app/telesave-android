@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Переслати захищений вміст</string>
+    <string name="sc_fwd_count">Публікацій: %1$d</string>
+    <string name="sc_fwd_size">Розмір: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Через сервер: сервери SaveContent завантажують і вивантажують файл, а телефон не витрачає трафік (рахується у ваш тариф у боті).</string>
+    <string name="sc_fwd_phone_info">📱 З телефона: телефон завантажує файл і вивантажує його знову.</string>
+    <string name="sc_fwd_server">⚡ Через сервер</string>
+    <string name="sc_fwd_phone">📱 З телефона</string>
+    <string name="sc_srv_sending">⚡ Надсилаємо на сервер…</string>
+    <string name="sc_srv_queued_saved">✅ Сервер отримав. Незабаром з’явиться в Збереженому.</string>
+    <string name="sc_srv_queued_chat">✅ Сервер отримав. Незабаром з’явиться в чаті.</string>
+    <string name="sc_srv_link_first">🔗 Спершу прив’яжіть акаунт до бота. Пересилання почнеться одразу після цього.</string>
+    <string name="sc_srv_resume">✅ Акаунт прив’язано. Починаємо пересилання.</string>
+    <string name="sc_srv_fallback">↪️ Сервер не зміг (%1$s). Пересилаємо з телефона.</string>
+    <string name="sc_srv_refused">⛔ Сервер відмовив (%1$s). Подробиці в чаті з ботом.</string>
+    <string name="sc_phone_sending">⏳ Надсилаємо захищених елементів: %1$d</string>
+    <string name="sc_byref_ok">✅ Надіслано без завантаження</string>
+    <string name="sc_byref_refused">↪️ Telegram відхилив пряме надсилання (%1$s). Завантажуємо файл.</string>
+    <string name="sc_type_unsupported">⚠️ Цей тип поки не можна надіслати</string>
+    <string name="sc_photo_prepare_fail">⚠️ Не вдалося підготувати фото</string>
+    <string name="sc_download_fail">⚠️ Захищений файл не завантажився і був пропущений</string>
+    <string name="sc_photo_saved">✅ Фото збережено в галерею</string>
+    <string name="sc_video_saved">✅ Відео збережено в галерею</string>
+</resources>

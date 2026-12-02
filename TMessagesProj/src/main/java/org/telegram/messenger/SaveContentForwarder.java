@@ -109,21 +109,53 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
             bytes += sizeOf(m);
         }
         String size = bytes > 0 ? AndroidUtilities.formatFileSize(bytes) : "";
-        String msg = "عدد المنشورات: " + taken.size() + (size.isEmpty() ? "" : "\nالحجم: " + size) +
-                "\n\n⚡ عبر السيرفر: سيرفرات SaveContent تنزّل وترفع، وهاتفك ما يصرف نت (ينحسب من خطتك بالبوت)." +
-                "\n📱 من الهاتف: هاتفك ينزّل الملف ويرفعه.";
+        String msg = SaveContent.str(R.string.sc_fwd_count, taken.size()) +
+                (size.isEmpty() ? "" : "\n" + SaveContent.str(R.string.sc_fwd_size, size)) +
+                "\n\n" + SaveContent.str(R.string.sc_fwd_server_info) +
+                "\n" + SaveContent.str(R.string.sc_fwd_phone_info);
         org.telegram.ui.ActionBar.AlertDialog.Builder b = new org.telegram.ui.ActionBar.AlertDialog.Builder(activity);
-        b.setTitle("تحويل محتوى محمي");
+        b.setTitle(SaveContent.str(R.string.sc_fwd_title));
         b.setMessage(msg);
-        b.setPositiveButton("⚡ عبر السيرفر", (dialog, which) -> viaServer(taken, peer, hideCaption, notify, scheduleDate, channel, dest));
-        b.setNeutralButton("📱 من الهاتف", (dialog, which) -> enqueue(taken, peer, hideCaption, notify, scheduleDate));
-        b.setNegativeButton("إلغاء", null);
+        b.setPositiveButton(SaveContent.str(R.string.sc_fwd_server), (dialog, which) -> viaServer(taken, peer, hideCaption, notify, scheduleDate, channel, dest));
+        b.setNeutralButton(SaveContent.str(R.string.sc_fwd_phone), (dialog, which) -> enqueue(taken, peer, hideCaption, notify, scheduleDate));
+        b.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
         b.show();
+    }
+
+    /** A server forward that stopped at «link your account first». */
+    private static class Pending {
+        ArrayList<MessageObject> taken;
+        long peer;
+        boolean hideCaption;
+        boolean notify;
+        int scheduleDate;
+        String channel;
+        long dest;
+        long at;
+    }
+
+    private static final long PENDING_LIFE_MS = 20 * 60 * 1000L;
+    private Pending pendingLink;
+
+    /**
+     * The bot's Mini App says the account is now linked (web_app_sc_link_done, our
+     * own bot only): the forward that was waiting for it starts by itself.
+     */
+    public void onLinked() {
+        AndroidUtilities.runOnUIThread(() -> {
+            Pending p = pendingLink;
+            pendingLink = null;
+            if (p == null || System.currentTimeMillis() - p.at > PENDING_LIFE_MS) {
+                return;
+            }
+            SaveContent.toast(SaveContent.str(R.string.sc_srv_resume));
+            viaServer(p.taken, p.peer, p.hideCaption, p.notify, p.scheduleDate, p.channel, p.dest);
+        });
     }
 
     private void viaServer(ArrayList<MessageObject> taken, long peer, boolean hideCaption, boolean notify, int scheduleDate, String channel, long dest) {
         ArrayList<long[]> runs = SaveContentServer.runsOf(taken);
-        SaveContent.toast("⚡ جاري الإرسال للسيرفر…");
+        SaveContent.toast(SaveContent.str(R.string.sc_srv_sending));
         final boolean[] linkAsked = {false};
         final boolean[] okShown = {false};
         for (long[] run : runs) {
@@ -132,15 +164,26 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
                     if (!okShown[0]) {
                         okShown[0] = true;
                         SaveContent.toast(dest == 0
-                                ? "✅ السيرفر استلمه، يوصلك بالرسائل المحفوظة خلال لحظات"
-                                : "✅ السيرفر استلمه، يوصل للمحادثة خلال لحظات");
+                                ? SaveContent.str(R.string.sc_srv_queued_saved)
+                                : SaveContent.str(R.string.sc_srv_queued_chat));
                     }
                     return;
                 }
                 if ("login_required".equals(outcome)) {
                     if (!linkAsked[0]) {
                         linkAsked[0] = true;
-                        SaveContent.toast("🔗 اربط حسابك بالبوت أول، وبعدها عيد التحويل");
+                        // Kept until the link finishes (onLinked), then sent again by itself.
+                        Pending pend = new Pending();
+                        pend.taken = taken;
+                        pend.peer = peer;
+                        pend.hideCaption = hideCaption;
+                        pend.notify = notify;
+                        pend.scheduleDate = scheduleDate;
+                        pend.channel = channel;
+                        pend.dest = dest;
+                        pend.at = System.currentTimeMillis();
+                        pendingLink = pend;
+                        SaveContent.toast(SaveContent.str(R.string.sc_srv_link_first));
                         android.app.Activity a = org.telegram.ui.LaunchActivity.instance;
                         if (a != null) {
                             org.telegram.messenger.browser.Browser.openUrl(a, SaveContentServer.LINK_URL);
@@ -156,12 +199,12 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
                             part.add(m);
                         }
                     }
-                    SaveContent.toast("↪️ السيرفر ما گدر (" + outcome + ")، أحوله من الهاتف");
+                    SaveContent.toast(SaveContent.str(R.string.sc_srv_fallback, outcome));
                     enqueue(part, peer, hideCaption, notify, scheduleDate);
                     return;
                 }
                 // A plan refusal (limit, balance, cooldown): the bot chat explains it.
-                SaveContent.toast("⛔ السيرفر رفض (" + outcome + ")، التفاصيل بمحادثة البوت");
+                SaveContent.toast(SaveContent.str(R.string.sc_srv_refused, outcome));
             });
         }
     }
@@ -195,7 +238,7 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
                 it.scheduleDate = scheduleDate;
                 queue.add(it);
             }
-            SaveContent.toast("⏳ جاري إرسال " + messages.size() + " من المحتوى المحمي");
+            SaveContent.toast(SaveContent.str(R.string.sc_phone_sending, messages.size()));
             next();
         });
     }
@@ -250,7 +293,7 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
         TLRPC.Document document = m.getDocument();
         TLRPC.Photo photo = media.photo;
         if (document == null && photo == null) {
-            SaveContent.toast("⚠️ هذا النوع ما ينرسل بعد");
+            SaveContent.toast(SaveContent.str(R.string.sc_type_unsupported));
             return true;
         }
 
@@ -302,7 +345,7 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
                 TLRPC.TL_photo newPhoto = SendMessagesHelper.getInstance(account).generatePhotoSizes(src.getAbsolutePath(), null);
                 AndroidUtilities.runOnUIThread(() -> {
                     if (newPhoto == null) {
-                        SaveContent.toast("⚠️ ما گدرت أجهز الصورة");
+                        SaveContent.toast(SaveContent.str(R.string.sc_photo_prepare_fail));
                         return;
                     }
                     SendMessagesHelper.SendMessageParams p = SendMessagesHelper.SendMessageParams.of(newPhoto, null, peer, null, null, caption, entities, null, new HashMap<>(), notify, scheduleDate, 0, 0, null, false);
@@ -392,7 +435,7 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
                 FileLog.d("SaveContent byref: OK in " + ms + "ms");
                 MessagesController.getInstance(account).processUpdates((TLRPC.Updates) response, false);
                 AndroidUtilities.runOnUIThread(() -> {
-                    SaveContent.toast("✅ انرسل بالمرجع بدون تنزيل");
+                    SaveContent.toast(SaveContent.str(R.string.sc_byref_ok));
                     it.inFlight = false;
                     if (queue.peek() == it) {
                         queue.poll();
@@ -403,7 +446,7 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
                 String why = error != null ? error.code + " " + error.text : "no response";
                 FileLog.d("SaveContent byref: REFUSED " + why + " in " + ms + "ms");
                 AndroidUtilities.runOnUIThread(() -> {
-                    SaveContent.toast("↪️ تليكرام رفض الإرسال بالمرجع (" + why + ")، أنزّل الملف");
+                    SaveContent.toast(SaveContent.str(R.string.sc_byref_refused, why));
                     it.inFlight = false;
                     next();
                 });
@@ -429,7 +472,7 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
             head.loaded = (File) args[1];
         }
         if (id == NotificationCenter.fileLoadFailed) {
-            SaveContent.toast("⚠️ فشل تنزيل ملف محمي، تخطيته");
+            SaveContent.toast(SaveContent.str(R.string.sc_download_fail));
             queue.poll();
         }
         next();

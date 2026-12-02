@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Переслать защищённый контент</string>
+    <string name="sc_fwd_count">Публикаций: %1$d</string>
+    <string name="sc_fwd_size">Размер: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Через сервер: серверы SaveContent скачивают и загружают файл, а ваш телефон не тратит трафик (засчитывается в ваш тариф в боте).</string>
+    <string name="sc_fwd_phone_info">📱 С телефона: телефон скачивает файл и загружает его заново.</string>
+    <string name="sc_fwd_server">⚡ Через сервер</string>
+    <string name="sc_fwd_phone">📱 С телефона</string>
+    <string name="sc_srv_sending">⚡ Отправляем на сервер…</string>
+    <string name="sc_srv_queued_saved">✅ Сервер получил. Скоро появится в Избранном.</string>
+    <string name="sc_srv_queued_chat">✅ Сервер получил. Скоро появится в чате.</string>
+    <string name="sc_srv_link_first">🔗 Сначала привяжите аккаунт к боту. Пересылка начнётся сразу после этого.</string>
+    <string name="sc_srv_resume">✅ Аккаунт привязан. Начинаем пересылку.</string>
+    <string name="sc_srv_fallback">↪️ Сервер не смог (%1$s). Пересылаем с телефона.</string>
+    <string name="sc_srv_refused">⛔ Сервер отказал (%1$s). Подробности в чате с ботом.</string>
+    <string name="sc_phone_sending">⏳ Отправляем защищённых элементов: %1$d</string>
+    <string name="sc_byref_ok">✅ Отправлено без скачивания</string>
+    <string name="sc_byref_refused">↪️ Telegram отклонил прямую отправку (%1$s). Скачиваем файл.</string>
+    <string name="sc_type_unsupported">⚠️ Этот тип пока нельзя отправить</string>
+    <string name="sc_photo_prepare_fail">⚠️ Не удалось подготовить фото</string>
+    <string name="sc_download_fail">⚠️ Защищённый файл не скачался и был пропущен</string>
+    <string name="sc_photo_saved">✅ Фото сохранено в галерею</string>
+    <string name="sc_video_saved">✅ Видео сохранено в галерею</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">ส่งต่อเนื้อหาที่ป้องกันไว้</string>
+    <string name="sc_fwd_count">จำนวนโพสต์: %1$d</string>
+    <string name="sc_fwd_size">ขนาด: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ ผ่านเซิร์ฟเวอร์: เซิร์ฟเวอร์ของ SaveContent ดาวน์โหลดและอัปโหลดให้ โทรศัพท์ของคุณไม่ใช้เน็ต (นับรวมในแพ็กเกจของคุณในบอท)</string>
+    <string name="sc_fwd_phone_info">📱 จากโทรศัพท์: โทรศัพท์ของคุณดาวน์โหลดไฟล์แล้วอัปโหลดใหม่</string>
+    <string name="sc_fwd_server">⚡ ผ่านเซิร์ฟเวอร์</string>
+    <string name="sc_fwd_phone">📱 จากโทรศัพท์</string>
+    <string name="sc_srv_sending">⚡ กำลังส่งไปยังเซิร์ฟเวอร์…</string>
+    <string name="sc_srv_queued_saved">✅ เซิร์ฟเวอร์ได้รับแล้ว จะถึงข้อความที่บันทึกไว้ในไม่ช้า</string>
+    <string name="sc_srv_queued_chat">✅ เซิร์ฟเวอร์ได้รับแล้ว จะถึงแชทในไม่ช้า</string>
+    <string name="sc_srv_link_first">🔗 เชื่อมบัญชีของคุณกับบอทก่อน การส่งต่อจะเริ่มทันทีหลังจากนั้น</string>
+    <string name="sc_srv_resume">✅ เชื่อมบัญชีแล้ว กำลังเริ่มส่งต่อ</string>
+    <string name="sc_srv_fallback">↪️ เซิร์ฟเวอร์ทำไม่ได้ (%1$s) กำลังส่งต่อจากโทรศัพท์</string>
+    <string name="sc_srv_refused">⛔ เซิร์ฟเวอร์ปฏิเสธ (%1$s) รายละเอียดอยู่ในแชทของบอท</string>
+    <string name="sc_phone_sending">⏳ กำลังส่ง %1$d รายการที่ป้องกันไว้</string>
+    <string name="sc_byref_ok">✅ ส่งแล้วโดยไม่ต้องดาวน์โหลด</string>
+    <string name="sc_byref_refused">↪️ Telegram ปฏิเสธการส่งโดยตรง (%1$s) กำลังดาวน์โหลดไฟล์</string>
+    <string name="sc_type_unsupported">⚠️ ยังส่งประเภทนี้ไม่ได้</string>
+    <string name="sc_photo_prepare_fail">⚠️ เตรียมรูปภาพไม่สำเร็จ</string>
+    <string name="sc_download_fail">⚠️ ดาวน์โหลดไฟล์ที่ป้องกันไว้ไม่สำเร็จและข้ามไป</string>
+    <string name="sc_photo_saved">✅ บันทึกรูปภาพในแกลเลอรีแล้ว</string>
+    <string name="sc_video_saved">✅ บันทึกวิดีโอในแกลเลอรีแล้ว</string>
+</resources>

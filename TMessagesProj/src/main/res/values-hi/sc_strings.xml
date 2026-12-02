@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">सुरक्षित सामग्री फ़ॉरवर्ड करें</string>
+    <string name="sc_fwd_count">पोस्ट: %1$d</string>
+    <string name="sc_fwd_size">आकार: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ सर्वर से: SaveContent के सर्वर फ़ाइल डाउनलोड और अपलोड करते हैं, आपका फ़ोन डेटा खर्च नहीं करता (बॉट में आपके प्लान में गिना जाता है)।</string>
+    <string name="sc_fwd_phone_info">📱 फ़ोन से: आपका फ़ोन फ़ाइल डाउनलोड करके फिर से अपलोड करता है।</string>
+    <string name="sc_fwd_server">⚡ सर्वर से</string>
+    <string name="sc_fwd_phone">📱 फ़ोन से</string>
+    <string name="sc_srv_sending">⚡ सर्वर पर भेजा जा रहा है…</string>
+    <string name="sc_srv_queued_saved">✅ सर्वर को मिल गया। यह जल्द ही सेव्ड मैसेज में पहुँचेगा।</string>
+    <string name="sc_srv_queued_chat">✅ सर्वर को मिल गया। यह जल्द ही चैट में पहुँचेगा।</string>
+    <string name="sc_srv_link_first">🔗 पहले अपना खाता बॉट से जोड़ें। फ़ॉरवर्ड उसके तुरंत बाद शुरू होगा।</string>
+    <string name="sc_srv_resume">✅ खाता जुड़ गया। आपका फ़ॉरवर्ड अभी शुरू हो रहा है।</string>
+    <string name="sc_srv_fallback">↪️ सर्वर यह नहीं कर सका (%1$s)। फ़ोन से फ़ॉरवर्ड किया जा रहा है।</string>
+    <string name="sc_srv_refused">⛔ सर्वर ने मना कर दिया (%1$s)। विवरण बॉट चैट में है।</string>
+    <string name="sc_phone_sending">⏳ %1$d सुरक्षित आइटम भेजे जा रहे हैं</string>
+    <string name="sc_byref_ok">✅ बिना डाउनलोड किए भेजा गया</string>
+    <string name="sc_byref_refused">↪️ Telegram ने सीधे भेजना मना कर दिया (%1$s)। फ़ाइल डाउनलोड हो रही है।</string>
+    <string name="sc_type_unsupported">⚠️ यह प्रकार अभी भेजा नहीं जा सकता</string>
+    <string name="sc_photo_prepare_fail">⚠️ फ़ोटो तैयार नहीं हो सकी</string>
+    <string name="sc_download_fail">⚠️ एक सुरक्षित फ़ाइल डाउनलोड नहीं हुई और छोड़ दी गई</string>
+    <string name="sc_photo_saved">✅ फ़ोटो गैलरी में सेव हो गई</string>
+    <string name="sc_video_saved">✅ वीडियो गैलरी में सेव हो गया</string>
+</resources>

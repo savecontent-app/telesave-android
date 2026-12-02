@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Himoyalangan kontentni uzatish</string>
+    <string name="sc_fwd_count">Postlar: %1$d</string>
+    <string name="sc_fwd_size">Hajmi: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Server orqali: SaveContent serverlari faylni yuklab olib, qayta yuklaydi, telefoningiz internet sarflamaydi (botdagi tarifingizdan hisoblanadi).</string>
+    <string name="sc_fwd_phone_info">📱 Telefondan: telefoningiz faylni yuklab olib, qayta yuklaydi.</string>
+    <string name="sc_fwd_server">⚡ Server orqali</string>
+    <string name="sc_fwd_phone">📱 Telefondan</string>
+    <string name="sc_srv_sending">⚡ Serverga yuborilmoqda…</string>
+    <string name="sc_srv_queued_saved">✅ Server qabul qildi. Tez orada Saqlangan xabarlarga keladi.</string>
+    <string name="sc_srv_queued_chat">✅ Server qabul qildi. Tez orada chatga keladi.</string>
+    <string name="sc_srv_link_first">🔗 Avval hisobingizni botga ulang. Uzatish shundan so‘ng darhol boshlanadi.</string>
+    <string name="sc_srv_resume">✅ Hisob ulandi. Uzatish hozir boshlanadi.</string>
+    <string name="sc_srv_fallback">↪️ Server bajara olmadi (%1$s). Telefondan uzatilmoqda.</string>
+    <string name="sc_srv_refused">⛔ Server rad etdi (%1$s). Tafsilotlar bot chatida.</string>
+    <string name="sc_phone_sending">⏳ %1$d ta himoyalangan element yuborilmoqda</string>
+    <string name="sc_byref_ok">✅ Yuklab olmasdan yuborildi</string>
+    <string name="sc_byref_refused">↪️ Telegram to‘g‘ridan-to‘g‘ri yuborishni rad etdi (%1$s). Fayl yuklab olinmoqda.</string>
+    <string name="sc_type_unsupported">⚠️ Bu turni hozircha yuborib bo‘lmaydi</string>
+    <string name="sc_photo_prepare_fail">⚠️ Rasmni tayyorlab bo‘lmadi</string>
+    <string name="sc_download_fail">⚠️ Himoyalangan fayl yuklanmadi va o‘tkazib yuborildi</string>
+    <string name="sc_photo_saved">✅ Rasm galereyaga saqlandi</string>
+    <string name="sc_video_saved">✅ Video galereyaga saqlandi</string>
+</resources>

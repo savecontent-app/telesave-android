@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Forward protected content</string>
+    <string name="sc_fwd_count">Posts: %1$d</string>
+    <string name="sc_fwd_size">Size: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Through the server: SaveContent’s servers download and upload it, and your phone uses no data (it counts toward your plan in the bot).</string>
+    <string name="sc_fwd_phone_info">📱 From the phone: your phone downloads the file and uploads it again.</string>
+    <string name="sc_fwd_server">⚡ Through the server</string>
+    <string name="sc_fwd_phone">📱 From the phone</string>
+    <string name="sc_srv_sending">⚡ Sending to the server…</string>
+    <string name="sc_srv_queued_saved">✅ The server has it. It will arrive in Saved Messages shortly.</string>
+    <string name="sc_srv_queued_chat">✅ The server has it. It will arrive in the chat shortly.</string>
+    <string name="sc_srv_link_first">🔗 Link your account to the bot first. The forward starts right after.</string>
+    <string name="sc_srv_resume">✅ Account linked. Starting your forward now.</string>
+    <string name="sc_srv_fallback">↪️ The server could not do it (%1$s). Forwarding from the phone.</string>
+    <string name="sc_srv_refused">⛔ The server refused (%1$s). Details are in the bot chat.</string>
+    <string name="sc_phone_sending">⏳ Sending %1$d protected item(s)</string>
+    <string name="sc_byref_ok">✅ Sent without downloading</string>
+    <string name="sc_byref_refused">↪️ Telegram refused the direct send (%1$s). Downloading the file.</string>
+    <string name="sc_type_unsupported">⚠️ This type cannot be sent yet</string>
+    <string name="sc_photo_prepare_fail">⚠️ Could not prepare the photo</string>
+    <string name="sc_download_fail">⚠️ A protected file failed to download and was skipped</string>
+    <string name="sc_photo_saved">✅ Photo saved to the gallery</string>
+    <string name="sc_video_saved">✅ Video saved to the gallery</string>
+</resources>

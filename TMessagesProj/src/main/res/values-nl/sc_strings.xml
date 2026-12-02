@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Beschermde inhoud doorsturen</string>
+    <string name="sc_fwd_count">Berichten: %1$d</string>
+    <string name="sc_fwd_size">Grootte: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Via de server: de servers van SaveContent downloaden en uploaden het, en je telefoon gebruikt geen data (telt mee voor je abonnement in de bot).</string>
+    <string name="sc_fwd_phone_info">📱 Vanaf de telefoon: je telefoon downloadt het bestand en uploadt het opnieuw.</string>
+    <string name="sc_fwd_server">⚡ Via de server</string>
+    <string name="sc_fwd_phone">📱 Vanaf de telefoon</string>
+    <string name="sc_srv_sending">⚡ Verzenden naar de server…</string>
+    <string name="sc_srv_queued_saved">✅ De server heeft het. Het komt zo in je Bewaarde berichten.</string>
+    <string name="sc_srv_queued_chat">✅ De server heeft het. Het komt zo in de chat.</string>
+    <string name="sc_srv_link_first">🔗 Koppel eerst je account aan de bot. Het doorsturen start direct daarna.</string>
+    <string name="sc_srv_resume">✅ Account gekoppeld. Je doorsturen start nu.</string>
+    <string name="sc_srv_fallback">↪️ De server kon het niet (%1$s). Doorsturen vanaf de telefoon.</string>
+    <string name="sc_srv_refused">⛔ De server weigerde (%1$s). Details staan in de botchat.</string>
+    <string name="sc_phone_sending">⏳ %1$d beschermde items worden verzonden</string>
+    <string name="sc_byref_ok">✅ Verzonden zonder downloaden</string>
+    <string name="sc_byref_refused">↪️ Telegram weigerde direct verzenden (%1$s). Bestand wordt gedownload.</string>
+    <string name="sc_type_unsupported">⚠️ Dit type kan nog niet worden verzonden</string>
+    <string name="sc_photo_prepare_fail">⚠️ Foto kon niet worden voorbereid</string>
+    <string name="sc_download_fail">⚠️ Een beschermd bestand kon niet worden gedownload en is overgeslagen</string>
+    <string name="sc_photo_saved">✅ Foto opgeslagen in de galerij</string>
+    <string name="sc_video_saved">✅ Video opgeslagen in de galerij</string>
+</resources>

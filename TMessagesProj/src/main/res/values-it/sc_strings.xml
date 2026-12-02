@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Inoltra contenuti protetti</string>
+    <string name="sc_fwd_count">Post: %1$d</string>
+    <string name="sc_fwd_size">Dimensione: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Tramite il server: i server di SaveContent scaricano e ricaricano il file, e il tuo telefono non consuma dati (conta nel tuo piano nel bot).</string>
+    <string name="sc_fwd_phone_info">📱 Dal telefono: il tuo telefono scarica il file e lo ricarica.</string>
+    <string name="sc_fwd_server">⚡ Tramite il server</string>
+    <string name="sc_fwd_phone">📱 Dal telefono</string>
+    <string name="sc_srv_sending">⚡ Invio al server…</string>
+    <string name="sc_srv_queued_saved">✅ Il server l’ha ricevuto. Arriverà a breve nei Messaggi salvati.</string>
+    <string name="sc_srv_queued_chat">✅ Il server l’ha ricevuto. Arriverà a breve nella chat.</string>
+    <string name="sc_srv_link_first">🔗 Prima collega il tuo account al bot. L’inoltro partirà subito dopo.</string>
+    <string name="sc_srv_resume">✅ Account collegato. Il tuo inoltro parte ora.</string>
+    <string name="sc_srv_fallback">↪️ Il server non ci è riuscito (%1$s). Inoltro dal telefono.</string>
+    <string name="sc_srv_refused">⛔ Il server ha rifiutato (%1$s). I dettagli sono nella chat del bot.</string>
+    <string name="sc_phone_sending">⏳ Invio di %1$d elementi protetti</string>
+    <string name="sc_byref_ok">✅ Inviato senza scaricare</string>
+    <string name="sc_byref_refused">↪️ Telegram ha rifiutato l’invio diretto (%1$s). Download del file.</string>
+    <string name="sc_type_unsupported">⚠️ Questo tipo non può ancora essere inviato</string>
+    <string name="sc_photo_prepare_fail">⚠️ Impossibile preparare la foto</string>
+    <string name="sc_download_fail">⚠️ Un file protetto non è stato scaricato ed è stato saltato</string>
+    <string name="sc_photo_saved">✅ Foto salvata nella galleria</string>
+    <string name="sc_video_saved">✅ Video salvato nella galleria</string>
+</resources>

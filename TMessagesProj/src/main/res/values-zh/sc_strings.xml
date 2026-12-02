@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">转发受保护的内容</string>
+    <string name="sc_fwd_count">帖子数：%1$d</string>
+    <string name="sc_fwd_size">大小：%1$s</string>
+    <string name="sc_fwd_server_info">⚡ 通过服务器：由 SaveContent 的服务器下载并重新上传，你的手机不消耗流量（计入你在机器人中的套餐）。</string>
+    <string name="sc_fwd_phone_info">📱 通过手机：由你的手机下载文件并重新上传。</string>
+    <string name="sc_fwd_server">⚡ 通过服务器</string>
+    <string name="sc_fwd_phone">📱 通过手机</string>
+    <string name="sc_srv_sending">⚡ 正在发送到服务器…</string>
+    <string name="sc_srv_queued_saved">✅ 服务器已收到，稍后会出现在收藏夹中。</string>
+    <string name="sc_srv_queued_chat">✅ 服务器已收到，稍后会出现在聊天中。</string>
+    <string name="sc_srv_link_first">🔗 请先将你的账号关联到机器人，关联后会立即开始转发。</string>
+    <string name="sc_srv_resume">✅ 账号已关联，现在开始转发。</string>
+    <string name="sc_srv_fallback">↪️ 服务器无法处理（%1$s），改为通过手机转发。</string>
+    <string name="sc_srv_refused">⛔ 服务器拒绝了（%1$s），详情见机器人聊天。</string>
+    <string name="sc_phone_sending">⏳ 正在发送 %1$d 个受保护的项目</string>
+    <string name="sc_byref_ok">✅ 已发送，无需下载</string>
+    <string name="sc_byref_refused">↪️ Telegram 拒绝了直接发送（%1$s），正在下载文件。</string>
+    <string name="sc_type_unsupported">⚠️ 暂时无法发送此类型</string>
+    <string name="sc_photo_prepare_fail">⚠️ 无法准备图片</string>
+    <string name="sc_download_fail">⚠️ 一个受保护的文件下载失败，已跳过</string>
+    <string name="sc_photo_saved">✅ 图片已保存到相册</string>
+    <string name="sc_video_saved">✅ 视频已保存到相册</string>
+</resources>

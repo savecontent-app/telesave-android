@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">העברת תוכן מוגן</string>
+    <string name="sc_fwd_count">פוסטים: %1$d</string>
+    <string name="sc_fwd_size">גודל: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ דרך השרת: השרתים של SaveContent מורידים ומעלים את הקובץ, והטלפון שלך לא צורך נתונים (נספר בתוכנית שלך בבוט).</string>
+    <string name="sc_fwd_phone_info">📱 מהטלפון: הטלפון שלך מוריד את הקובץ ומעלה אותו שוב.</string>
+    <string name="sc_fwd_server">⚡ דרך השרת</string>
+    <string name="sc_fwd_phone">📱 מהטלפון</string>
+    <string name="sc_srv_sending">⚡ שולח לשרת…</string>
+    <string name="sc_srv_queued_saved">✅ השרת קיבל. זה יגיע בקרוב להודעות השמורות.</string>
+    <string name="sc_srv_queued_chat">✅ השרת קיבל. זה יגיע בקרוב לצ׳אט.</string>
+    <string name="sc_srv_link_first">🔗 קודם קשרו את החשבון לבוט. ההעברה תתחיל מיד אחר כך.</string>
+    <string name="sc_srv_resume">✅ החשבון קושר. ההעברה מתחילה עכשיו.</string>
+    <string name="sc_srv_fallback">↪️ השרת לא הצליח (%1$s). מעביר מהטלפון.</string>
+    <string name="sc_srv_refused">⛔ השרת סירב (%1$s). הפרטים בצ׳אט של הבוט.</string>
+    <string name="sc_phone_sending">⏳ שולח %1$d פריטים מוגנים</string>
+    <string name="sc_byref_ok">✅ נשלח בלי הורדה</string>
+    <string name="sc_byref_refused">↪️ טלגרם סירבה לשליחה הישירה (%1$s). מוריד את הקובץ.</string>
+    <string name="sc_type_unsupported">⚠️ עדיין אי אפשר לשלוח סוג כזה</string>
+    <string name="sc_photo_prepare_fail">⚠️ לא ניתן היה להכין את התמונה</string>
+    <string name="sc_download_fail">⚠️ הורדת קובץ מוגן נכשלה והוא דולג</string>
+    <string name="sc_photo_saved">✅ התמונה נשמרה בגלריה</string>
+    <string name="sc_video_saved">✅ הסרטון נשמר בגלריה</string>
+</resources>

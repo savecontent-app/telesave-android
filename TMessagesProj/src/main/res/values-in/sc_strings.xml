@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Teruskan konten yang dilindungi</string>
+    <string name="sc_fwd_count">Postingan: %1$d</string>
+    <string name="sc_fwd_size">Ukuran: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Lewat server: server SaveContent mengunduh dan mengunggahnya, dan ponselmu tidak memakai kuota (dihitung dari paketmu di bot).</string>
+    <string name="sc_fwd_phone_info">📱 Dari ponsel: ponselmu mengunduh file lalu mengunggahnya lagi.</string>
+    <string name="sc_fwd_server">⚡ Lewat server</string>
+    <string name="sc_fwd_phone">📱 Dari ponsel</string>
+    <string name="sc_srv_sending">⚡ Mengirim ke server…</string>
+    <string name="sc_srv_queued_saved">✅ Server sudah menerimanya. Segera tiba di Pesan Tersimpan.</string>
+    <string name="sc_srv_queued_chat">✅ Server sudah menerimanya. Segera tiba di obrolan.</string>
+    <string name="sc_srv_link_first">🔗 Tautkan akunmu ke bot dulu. Penerusan dimulai tepat setelahnya.</string>
+    <string name="sc_srv_resume">✅ Akun tertaut. Penerusanmu dimulai sekarang.</string>
+    <string name="sc_srv_fallback">↪️ Server tidak bisa melakukannya (%1$s). Meneruskan dari ponsel.</string>
+    <string name="sc_srv_refused">⛔ Server menolak (%1$s). Detailnya ada di obrolan bot.</string>
+    <string name="sc_phone_sending">⏳ Mengirim %1$d item yang dilindungi</string>
+    <string name="sc_byref_ok">✅ Terkirim tanpa mengunduh</string>
+    <string name="sc_byref_refused">↪️ Telegram menolak pengiriman langsung (%1$s). Mengunduh file.</string>
+    <string name="sc_type_unsupported">⚠️ Jenis ini belum bisa dikirim</string>
+    <string name="sc_photo_prepare_fail">⚠️ Gagal menyiapkan foto</string>
+    <string name="sc_download_fail">⚠️ Satu file yang dilindungi gagal diunduh dan dilewati</string>
+    <string name="sc_photo_saved">✅ Foto disimpan ke galeri</string>
+    <string name="sc_video_saved">✅ Video disimpan ke galeri</string>
+</resources>

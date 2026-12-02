@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Przekaż chronioną treść</string>
+    <string name="sc_fwd_count">Posty: %1$d</string>
+    <string name="sc_fwd_size">Rozmiar: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Przez serwer: serwery SaveContent pobierają i wysyłają plik, a telefon nie zużywa danych (liczy się do Twojego planu w bocie).</string>
+    <string name="sc_fwd_phone_info">📱 Z telefonu: telefon pobiera plik i wysyła go ponownie.</string>
+    <string name="sc_fwd_server">⚡ Przez serwer</string>
+    <string name="sc_fwd_phone">📱 Z telefonu</string>
+    <string name="sc_srv_sending">⚡ Wysyłanie na serwer…</string>
+    <string name="sc_srv_queued_saved">✅ Serwer to ma. Wkrótce trafi do Zapisanych wiadomości.</string>
+    <string name="sc_srv_queued_chat">✅ Serwer to ma. Wkrótce trafi do czatu.</string>
+    <string name="sc_srv_link_first">🔗 Najpierw połącz konto z botem. Przekazywanie zacznie się zaraz potem.</string>
+    <string name="sc_srv_resume">✅ Konto połączone. Przekazywanie zaczyna się teraz.</string>
+    <string name="sc_srv_fallback">↪️ Serwer nie dał rady (%1$s). Przekazywanie z telefonu.</string>
+    <string name="sc_srv_refused">⛔ Serwer odmówił (%1$s). Szczegóły są na czacie z botem.</string>
+    <string name="sc_phone_sending">⏳ Wysyłanie %1$d chronionych elementów</string>
+    <string name="sc_byref_ok">✅ Wysłano bez pobierania</string>
+    <string name="sc_byref_refused">↪️ Telegram odmówił bezpośredniego wysłania (%1$s). Pobieranie pliku.</string>
+    <string name="sc_type_unsupported">⚠️ Tego typu nie można jeszcze wysłać</string>
+    <string name="sc_photo_prepare_fail">⚠️ Nie udało się przygotować zdjęcia</string>
+    <string name="sc_download_fail">⚠️ Nie udało się pobrać chronionego pliku, pominięto go</string>
+    <string name="sc_photo_saved">✅ Zdjęcie zapisane w galerii</string>
+    <string name="sc_video_saved">✅ Wideo zapisane w galerii</string>
+</resources>

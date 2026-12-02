@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Reenviar contenido protegido</string>
+    <string name="sc_fwd_count">Publicaciones: %1$d</string>
+    <string name="sc_fwd_size">Tamaño: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Por el servidor: los servidores de SaveContent lo descargan y lo suben, y tu teléfono no usa datos (cuenta para tu plan en el bot).</string>
+    <string name="sc_fwd_phone_info">📱 Desde el teléfono: tu teléfono descarga el archivo y lo vuelve a subir.</string>
+    <string name="sc_fwd_server">⚡ Por el servidor</string>
+    <string name="sc_fwd_phone">📱 Desde el teléfono</string>
+    <string name="sc_srv_sending">⚡ Enviando al servidor…</string>
+    <string name="sc_srv_queued_saved">✅ El servidor lo tiene. Llegará a tus Mensajes guardados en breve.</string>
+    <string name="sc_srv_queued_chat">✅ El servidor lo tiene. Llegará al chat en breve.</string>
+    <string name="sc_srv_link_first">🔗 Primero vincula tu cuenta con el bot. El reenvío empieza justo después.</string>
+    <string name="sc_srv_resume">✅ Cuenta vinculada. Iniciando tu reenvío ahora.</string>
+    <string name="sc_srv_fallback">↪️ El servidor no pudo hacerlo (%1$s). Reenviando desde el teléfono.</string>
+    <string name="sc_srv_refused">⛔ El servidor lo rechazó (%1$s). Los detalles están en el chat del bot.</string>
+    <string name="sc_phone_sending">⏳ Enviando %1$d elemento(s) protegido(s)</string>
+    <string name="sc_byref_ok">✅ Enviado sin descargar</string>
+    <string name="sc_byref_refused">↪️ Telegram rechazó el envío directo (%1$s). Descargando el archivo.</string>
+    <string name="sc_type_unsupported">⚠️ Este tipo aún no se puede enviar</string>
+    <string name="sc_photo_prepare_fail">⚠️ No se pudo preparar la foto</string>
+    <string name="sc_download_fail">⚠️ Un archivo protegido no se pudo descargar y se omitió</string>
+    <string name="sc_photo_saved">✅ Foto guardada en la galería</string>
+    <string name="sc_video_saved">✅ Video guardado en la galería</string>
+</resources>

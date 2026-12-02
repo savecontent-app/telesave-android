@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">보호된 콘텐츠 전달</string>
+    <string name="sc_fwd_count">게시물: %1$d</string>
+    <string name="sc_fwd_size">크기: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ 서버로: SaveContent 서버가 내려받고 다시 올려서 휴대폰 데이터를 쓰지 않아요 (봇의 플랜에서 차감돼요).</string>
+    <string name="sc_fwd_phone_info">📱 휴대폰으로: 휴대폰이 파일을 내려받아 다시 올려요.</string>
+    <string name="sc_fwd_server">⚡ 서버로</string>
+    <string name="sc_fwd_phone">📱 휴대폰으로</string>
+    <string name="sc_srv_sending">⚡ 서버로 보내는 중…</string>
+    <string name="sc_srv_queued_saved">✅ 서버가 받았어요. 곧 저장된 메시지에 도착해요.</string>
+    <string name="sc_srv_queued_chat">✅ 서버가 받았어요. 곧 채팅에 도착해요.</string>
+    <string name="sc_srv_link_first">🔗 먼저 계정을 봇에 연결하세요. 연결 직후 전달이 시작돼요.</string>
+    <string name="sc_srv_resume">✅ 계정이 연결됐어요. 지금 전달을 시작해요.</string>
+    <string name="sc_srv_fallback">↪️ 서버가 처리하지 못했어요 (%1$s). 휴대폰으로 전달해요.</string>
+    <string name="sc_srv_refused">⛔ 서버가 거절했어요 (%1$s). 자세한 내용은 봇 채팅에 있어요.</string>
+    <string name="sc_phone_sending">⏳ 보호된 항목 %1$d개 보내는 중</string>
+    <string name="sc_byref_ok">✅ 내려받지 않고 보냈어요</string>
+    <string name="sc_byref_refused">↪️ 텔레그램이 바로 보내기를 거절했어요 (%1$s). 파일을 내려받는 중이에요.</string>
+    <string name="sc_type_unsupported">⚠️ 이 형식은 아직 보낼 수 없어요</string>
+    <string name="sc_photo_prepare_fail">⚠️ 사진을 준비하지 못했어요</string>
+    <string name="sc_download_fail">⚠️ 보호된 파일을 내려받지 못해 건너뛰었어요</string>
+    <string name="sc_photo_saved">✅ 사진을 갤러리에 저장했어요</string>
+    <string name="sc_video_saved">✅ 동영상을 갤러리에 저장했어요</string>
+</resources>

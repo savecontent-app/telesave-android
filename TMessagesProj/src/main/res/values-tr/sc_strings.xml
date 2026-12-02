@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Korumalı içeriği ilet</string>
+    <string name="sc_fwd_count">Gönderi: %1$d</string>
+    <string name="sc_fwd_size">Boyut: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Sunucu üzerinden: SaveContent sunucuları dosyayı indirip yükler, telefonun internet harcamaz (bottaki planından düşer).</string>
+    <string name="sc_fwd_phone_info">📱 Telefondan: telefonun dosyayı indirip yeniden yükler.</string>
+    <string name="sc_fwd_server">⚡ Sunucu üzerinden</string>
+    <string name="sc_fwd_phone">📱 Telefondan</string>
+    <string name="sc_srv_sending">⚡ Sunucuya gönderiliyor…</string>
+    <string name="sc_srv_queued_saved">✅ Sunucu aldı. Birazdan Kayıtlı Mesajlar’a gelecek.</string>
+    <string name="sc_srv_queued_chat">✅ Sunucu aldı. Birazdan sohbete gelecek.</string>
+    <string name="sc_srv_link_first">🔗 Önce hesabını bota bağla. İletme hemen ardından başlar.</string>
+    <string name="sc_srv_resume">✅ Hesap bağlandı. İletme şimdi başlıyor.</string>
+    <string name="sc_srv_fallback">↪️ Sunucu yapamadı (%1$s). Telefondan iletiliyor.</string>
+    <string name="sc_srv_refused">⛔ Sunucu reddetti (%1$s). Ayrıntılar bot sohbetinde.</string>
+    <string name="sc_phone_sending">⏳ %1$d korumalı öğe gönderiliyor</string>
+    <string name="sc_byref_ok">✅ İndirmeden gönderildi</string>
+    <string name="sc_byref_refused">↪️ Telegram doğrudan göndermeyi reddetti (%1$s). Dosya indiriliyor.</string>
+    <string name="sc_type_unsupported">⚠️ Bu tür henüz gönderilemiyor</string>
+    <string name="sc_photo_prepare_fail">⚠️ Fotoğraf hazırlanamadı</string>
+    <string name="sc_download_fail">⚠️ Korumalı bir dosya indirilemedi ve atlandı</string>
+    <string name="sc_photo_saved">✅ Fotoğraf galeriye kaydedildi</string>
+    <string name="sc_video_saved">✅ Video galeriye kaydedildi</string>
+</resources>

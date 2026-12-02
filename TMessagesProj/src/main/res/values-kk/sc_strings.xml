@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Қорғалған мазмұнды жіберу</string>
+    <string name="sc_fwd_count">Жазбалар: %1$d</string>
+    <string name="sc_fwd_size">Өлшемі: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Сервер арқылы: SaveContent серверлері файлды жүктеп алып, қайта жүктейді, телефоныңыз трафик жұмсамайды (боттағы тарифіңізден есептеледі).</string>
+    <string name="sc_fwd_phone_info">📱 Телефоннан: телефоныңыз файлды жүктеп алып, қайта жібереді.</string>
+    <string name="sc_fwd_server">⚡ Сервер арқылы</string>
+    <string name="sc_fwd_phone">📱 Телефоннан</string>
+    <string name="sc_srv_sending">⚡ Серверге жіберілуде…</string>
+    <string name="sc_srv_queued_saved">✅ Сервер қабылдады. Жақында сақталған хабарламаларға келеді.</string>
+    <string name="sc_srv_queued_chat">✅ Сервер қабылдады. Жақында чатқа келеді.</string>
+    <string name="sc_srv_link_first">🔗 Алдымен аккаунтыңызды ботқа байланыстырыңыз. Жіберу бірден басталады.</string>
+    <string name="sc_srv_resume">✅ Аккаунт байланыстырылды. Жіберу қазір басталады.</string>
+    <string name="sc_srv_fallback">↪️ Сервер орындай алмады (%1$s). Телефоннан жіберілуде.</string>
+    <string name="sc_srv_refused">⛔ Сервер бас тартты (%1$s). Толығы бот чатында.</string>
+    <string name="sc_phone_sending">⏳ %1$d қорғалған элемент жіберілуде</string>
+    <string name="sc_byref_ok">✅ Жүктеп алмай жіберілді</string>
+    <string name="sc_byref_refused">↪️ Telegram тікелей жіберуден бас тартты (%1$s). Файл жүктелуде.</string>
+    <string name="sc_type_unsupported">⚠️ Бұл түрді әзірге жіберу мүмкін емес</string>
+    <string name="sc_photo_prepare_fail">⚠️ Фотоны дайындау мүмкін болмады</string>
+    <string name="sc_download_fail">⚠️ Қорғалған файл жүктелмеді, өткізіп жіберілді</string>
+    <string name="sc_photo_saved">✅ Фото галереяға сақталды</string>
+    <string name="sc_video_saved">✅ Бейне галереяға сақталды</string>
+</resources>

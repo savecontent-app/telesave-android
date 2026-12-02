@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">تحويل محتوى محمي</string>
+    <string name="sc_fwd_count">عدد المنشورات: %1$d</string>
+    <string name="sc_fwd_size">الحجم: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ عبر الخادم: تنزّل خوادم SaveContent الملف وترفعه، ولا يستهلك هاتفك الإنترنت (يُحتسب من خطتك في البوت).</string>
+    <string name="sc_fwd_phone_info">📱 من الهاتف: ينزّل هاتفك الملف ثم يرفعه من جديد.</string>
+    <string name="sc_fwd_server">⚡ عبر الخادم</string>
+    <string name="sc_fwd_phone">📱 من الهاتف</string>
+    <string name="sc_srv_sending">⚡ جارٍ الإرسال إلى الخادم…</string>
+    <string name="sc_srv_queued_saved">✅ استلمه الخادم، وسيصل إلى الرسائل المحفوظة خلال لحظات.</string>
+    <string name="sc_srv_queued_chat">✅ استلمه الخادم، وسيصل إلى المحادثة خلال لحظات.</string>
+    <string name="sc_srv_link_first">🔗 اربط حسابك بالبوت أولًا، وسيبدأ التحويل بعدها مباشرة.</string>
+    <string name="sc_srv_resume">✅ تم ربط الحساب، جارٍ بدء التحويل الآن.</string>
+    <string name="sc_srv_fallback">↪️ تعذّر على الخادم تنفيذه (%1$s)، جارٍ التحويل من الهاتف.</string>
+    <string name="sc_srv_refused">⛔ رفض الخادم الطلب (%1$s)، التفاصيل في محادثة البوت.</string>
+    <string name="sc_phone_sending">⏳ جارٍ إرسال %1$d من المحتوى المحمي</string>
+    <string name="sc_byref_ok">✅ أُرسل دون تنزيل</string>
+    <string name="sc_byref_refused">↪️ رفض تيليجرام الإرسال المباشر (%1$s)، جارٍ تنزيل الملف.</string>
+    <string name="sc_type_unsupported">⚠️ لا يمكن إرسال هذا النوع بعد</string>
+    <string name="sc_photo_prepare_fail">⚠️ تعذّر تجهيز الصورة</string>
+    <string name="sc_download_fail">⚠️ تعذّر تنزيل ملف محمي فتم تخطيه</string>
+    <string name="sc_photo_saved">✅ حُفظت الصورة في المعرض</string>
+    <string name="sc_video_saved">✅ حُفظ الفيديو في المعرض</string>
+</resources>

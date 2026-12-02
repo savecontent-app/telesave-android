@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Chuyển tiếp nội dung được bảo vệ</string>
+    <string name="sc_fwd_count">Số bài: %1$d</string>
+    <string name="sc_fwd_size">Dung lượng: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Qua máy chủ: máy chủ của SaveContent tải xuống và tải lên, điện thoại của bạn không tốn dữ liệu (tính vào gói của bạn trong bot).</string>
+    <string name="sc_fwd_phone_info">📱 Từ điện thoại: điện thoại của bạn tải tệp xuống rồi tải lên lại.</string>
+    <string name="sc_fwd_server">⚡ Qua máy chủ</string>
+    <string name="sc_fwd_phone">📱 Từ điện thoại</string>
+    <string name="sc_srv_sending">⚡ Đang gửi lên máy chủ…</string>
+    <string name="sc_srv_queued_saved">✅ Máy chủ đã nhận. Sẽ đến Tin nhắn đã lưu trong giây lát.</string>
+    <string name="sc_srv_queued_chat">✅ Máy chủ đã nhận. Sẽ đến cuộc trò chuyện trong giây lát.</string>
+    <string name="sc_srv_link_first">🔗 Hãy liên kết tài khoản với bot trước. Việc chuyển tiếp sẽ bắt đầu ngay sau đó.</string>
+    <string name="sc_srv_resume">✅ Đã liên kết tài khoản. Bắt đầu chuyển tiếp ngay.</string>
+    <string name="sc_srv_fallback">↪️ Máy chủ không làm được (%1$s). Đang chuyển tiếp từ điện thoại.</string>
+    <string name="sc_srv_refused">⛔ Máy chủ từ chối (%1$s). Chi tiết có trong cuộc trò chuyện với bot.</string>
+    <string name="sc_phone_sending">⏳ Đang gửi %1$d mục được bảo vệ</string>
+    <string name="sc_byref_ok">✅ Đã gửi mà không cần tải xuống</string>
+    <string name="sc_byref_refused">↪️ Telegram từ chối gửi trực tiếp (%1$s). Đang tải tệp xuống.</string>
+    <string name="sc_type_unsupported">⚠️ Chưa thể gửi loại này</string>
+    <string name="sc_photo_prepare_fail">⚠️ Không thể chuẩn bị ảnh</string>
+    <string name="sc_download_fail">⚠️ Một tệp được bảo vệ không tải được và đã bị bỏ qua</string>
+    <string name="sc_photo_saved">✅ Đã lưu ảnh vào thư viện</string>
+    <string name="sc_video_saved">✅ Đã lưu video vào thư viện</string>
+</resources>

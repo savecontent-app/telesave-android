@@ -88,6 +88,26 @@ public class SaveContent {
         return false;
     }
 
+    // Our own strings live in Android XML resources, not in Telegram's compiled
+    // string table, so LocaleController.getString returns LOC_ERR for them. Read
+    // them straight from the app resources, which Telegram keeps on the chosen
+    // locale.
+    public static String str(int res) {
+        try {
+            return ApplicationLoader.applicationContext.getString(res);
+        } catch (Throwable e) {
+            return "";
+        }
+    }
+
+    public static String str(int res, Object... args) {
+        try {
+            return ApplicationLoader.applicationContext.getString(res, args);
+        } catch (Throwable e) {
+            return "";
+        }
+    }
+
     public static void toast(String text) {
         AndroidUtilities.runOnUIThread(() -> {
             try {
@@ -122,7 +142,7 @@ public class SaveContent {
                     copy.compress(Bitmap.CompressFormat.JPEG, 95, fos);
                 }
                 copy.recycle();
-                AndroidUtilities.runOnUIThread(() -> MediaController.saveFile(out.getAbsolutePath(), context, 0, null, null, uri -> toast("✅ انحفظت الصورة بالمعرض"), false));
+                AndroidUtilities.runOnUIThread(() -> MediaController.saveFile(out.getAbsolutePath(), context, 0, null, null, uri -> toast(SaveContent.str(R.string.sc_photo_saved)), false));
             } catch (Throwable e) {
                 FileLog.e(e);
             }
@@ -151,7 +171,7 @@ public class SaveContent {
                 } else {
                     return;
                 }
-                AndroidUtilities.runOnUIThread(() -> MediaController.saveFile(out.getAbsolutePath(), context, 1, null, null, uri -> toast("✅ انحفظ الفيديو بالمعرض"), false));
+                AndroidUtilities.runOnUIThread(() -> MediaController.saveFile(out.getAbsolutePath(), context, 1, null, null, uri -> toast(SaveContent.str(R.string.sc_video_saved)), false));
             } catch (Throwable e) {
                 FileLog.e(e);
             }

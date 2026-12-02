@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">Majukan kandungan dilindungi</string>
+    <string name="sc_fwd_count">Siaran: %1$d</string>
+    <string name="sc_fwd_size">Saiz: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ Melalui pelayan: pelayan SaveContent memuat turun dan memuat naiknya, dan telefon anda tidak menggunakan data (dikira dalam pelan anda di bot).</string>
+    <string name="sc_fwd_phone_info">📱 Dari telefon: telefon anda memuat turun fail dan memuat naiknya semula.</string>
+    <string name="sc_fwd_server">⚡ Melalui pelayan</string>
+    <string name="sc_fwd_phone">📱 Dari telefon</string>
+    <string name="sc_srv_sending">⚡ Menghantar ke pelayan…</string>
+    <string name="sc_srv_queued_saved">✅ Pelayan telah menerimanya. Ia akan tiba di Mesej Tersimpan sebentar lagi.</string>
+    <string name="sc_srv_queued_chat">✅ Pelayan telah menerimanya. Ia akan tiba di sembang sebentar lagi.</string>
+    <string name="sc_srv_link_first">🔗 Pautkan akaun anda kepada bot dahulu. Pemajuan bermula sejurus selepas itu.</string>
+    <string name="sc_srv_resume">✅ Akaun dipautkan. Pemajuan anda bermula sekarang.</string>
+    <string name="sc_srv_fallback">↪️ Pelayan tidak dapat melakukannya (%1$s). Memajukan dari telefon.</string>
+    <string name="sc_srv_refused">⛔ Pelayan menolak (%1$s). Butiran ada dalam sembang bot.</string>
+    <string name="sc_phone_sending">⏳ Menghantar %1$d item dilindungi</string>
+    <string name="sc_byref_ok">✅ Dihantar tanpa memuat turun</string>
+    <string name="sc_byref_refused">↪️ Telegram menolak penghantaran terus (%1$s). Memuat turun fail.</string>
+    <string name="sc_type_unsupported">⚠️ Jenis ini belum boleh dihantar</string>
+    <string name="sc_photo_prepare_fail">⚠️ Gagal menyediakan foto</string>
+    <string name="sc_download_fail">⚠️ Satu fail dilindungi gagal dimuat turun dan dilangkau</string>
+    <string name="sc_photo_saved">✅ Foto disimpan ke galeri</string>
+    <string name="sc_video_saved">✅ Video disimpan ke galeri</string>
+</resources>

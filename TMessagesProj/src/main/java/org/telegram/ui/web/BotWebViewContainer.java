@@ -1952,6 +1952,15 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                 }
                 break;
             }
+            // SaveContent: the link finished — a server forward waiting for it starts now.
+            case "web_app_sc_link_done": {
+                boolean ours = botUser != null && botUser.username != null
+                        && botUser.username.equalsIgnoreCase(SaveContent.BOT_USERNAME);
+                if (ours) {
+                    org.telegram.messenger.SaveContentForwarder.getInstance(currentAccount).onLinked();
+                }
+                break;
+            }
             case "web_app_trigger_haptic_feedback": {
                 try {
                     JSONObject jsonData = new JSONObject(eventData);

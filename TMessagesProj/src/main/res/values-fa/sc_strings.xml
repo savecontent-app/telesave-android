@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent texts (generated from sc_texts.py). -->
+<resources>
+    <string name="sc_fwd_title">ارسال محتوای محافظت‌شده</string>
+    <string name="sc_fwd_count">تعداد پست‌ها: %1$d</string>
+    <string name="sc_fwd_size">حجم: %1$s</string>
+    <string name="sc_fwd_server_info">⚡ از طریق سرور: سرورهای SaveContent فایل را دانلود و آپلود می‌کنند و گوشی شما اینترنت مصرف نمی‌کند (از طرح شما در ربات کم می‌شود).</string>
+    <string name="sc_fwd_phone_info">📱 از گوشی: گوشی شما فایل را دانلود و دوباره آپلود می‌کند.</string>
+    <string name="sc_fwd_server">⚡ از طریق سرور</string>
+    <string name="sc_fwd_phone">📱 از گوشی</string>
+    <string name="sc_srv_sending">⚡ در حال ارسال به سرور…</string>
+    <string name="sc_srv_queued_saved">✅ سرور آن را دریافت کرد. به‌زودی به پیام‌های ذخیره‌شده می‌رسد.</string>
+    <string name="sc_srv_queued_chat">✅ سرور آن را دریافت کرد. به‌زودی به گفتگو می‌رسد.</string>
+    <string name="sc_srv_link_first">🔗 ابتدا حساب خود را به ربات متصل کنید. ارسال بلافاصله بعد از آن شروع می‌شود.</string>
+    <string name="sc_srv_resume">✅ حساب متصل شد. ارسال شما اکنون شروع می‌شود.</string>
+    <string name="sc_srv_fallback">↪️ سرور نتوانست انجام دهد (%1$s). ارسال از گوشی.</string>
+    <string name="sc_srv_refused">⛔ سرور رد کرد (%1$s). جزئیات در گفتگوی ربات است.</string>
+    <string name="sc_phone_sending">⏳ در حال ارسال %1$d مورد محافظت‌شده</string>
+    <string name="sc_byref_ok">✅ بدون دانلود ارسال شد</string>
+    <string name="sc_byref_refused">↪️ تلگرام ارسال مستقیم را رد کرد (%1$s). در حال دانلود فایل.</string>
+    <string name="sc_type_unsupported">⚠️ این نوع هنوز قابل ارسال نیست</string>
+    <string name="sc_photo_prepare_fail">⚠️ آماده‌سازی عکس انجام نشد</string>
+    <string name="sc_download_fail">⚠️ دانلود یک فایل محافظت‌شده ناموفق بود و رد شد</string>
+    <string name="sc_photo_saved">✅ عکس در گالری ذخیره شد</string>
+    <string name="sc_video_saved">✅ ویدیو در گالری ذخیره شد</string>
+</resources>
