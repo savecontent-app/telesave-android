@@ -117,10 +117,25 @@ public class SaveContent {
         });
     }
 
-    private static File exportDir() {
-        File dir = new File(ApplicationLoader.applicationContext.getExternalCacheDir(), "sc_export");
+    /**
+     * A stable folder for saved copies — the app's external files dir, which
+     * survives a cache clear and is removed only on uninstall. The old sc_export
+     * cache folder was wiped by Android under storage pressure, which took the
+     * in-chat view-once copies with it.
+     */
+    public static File vaultDir() {
+        Context ctx = ApplicationLoader.applicationContext;
+        File base = ctx.getExternalFilesDir(null);
+        if (base == null) {
+            base = ctx.getFilesDir();
+        }
+        File dir = new File(base, "SaveContent");
         dir.mkdirs();
         return dir;
+    }
+
+    private static File exportDir() {
+        return vaultDir();
     }
 
     /** Saves the decoded picture of a view-once / timed photo to the gallery. */

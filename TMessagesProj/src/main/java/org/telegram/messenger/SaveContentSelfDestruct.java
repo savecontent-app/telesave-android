@@ -266,8 +266,7 @@ public class SaveContentSelfDestruct implements NotificationCenter.NotificationC
 
     /** Copies the file to the SaveContent folder, decrypting it first when it is encrypted. */
     private static File decoded(File src, File keyFile, String ext) throws Exception {
-        File dir = new File(ApplicationLoader.applicationContext.getExternalCacheDir(), "sc_export");
-        dir.mkdirs();
+        File dir = SaveContent.vaultDir();
         File out = new File(dir, "once_" + System.currentTimeMillis() + "_" + Math.abs(src.getName().hashCode() % 10000) + ext);
         if (keyFile != null && keyFile.exists()) {
             try (InputStream in = new EncryptedFileInputStream(src, keyFile); FileOutputStream fos = new FileOutputStream(out)) {
