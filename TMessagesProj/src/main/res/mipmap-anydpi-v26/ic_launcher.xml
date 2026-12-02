@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SaveContent: the bot's own avatar. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@drawable/icon_background" />
-    <foreground android:drawable="@mipmap/icon_foreground" />
-    <monochrome android:drawable="@drawable/icon_plane" />
+    <background android:drawable="@color/sc_icon_background" />
+    <foreground android:drawable="@mipmap/sc_icon_foreground" />
 </adaptive-icon>

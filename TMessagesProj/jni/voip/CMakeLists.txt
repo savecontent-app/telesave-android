@@ -24,7 +24,21 @@ foreach(shim
     list(GET shim_parts 0 shim_link)
     list(GET shim_parts 1 shim_target)
     if (NOT EXISTS ${WEBRTC_SHIMS}/${shim_link})
-        file(CREATE_LINK ${CMAKE_HOME_DIRECTORY}/${shim_target} ${WEBRTC_SHIMS}/${shim_link} SYMBOLIC)
+        if (CMAKE_HOST_WIN32)
+            # SaveContent fork: a symbolic link needs admin or Developer Mode on
+            # Windows; a directory junction does not.
+            get_filename_component(shim_parent ${WEBRTC_SHIMS}/${shim_link} DIRECTORY)
+            file(MAKE_DIRECTORY ${shim_parent})
+            file(TO_NATIVE_PATH ${WEBRTC_SHIMS}/${shim_link} shim_link_native)
+            file(TO_NATIVE_PATH ${CMAKE_HOME_DIRECTORY}/${shim_target} shim_target_native)
+            execute_process(COMMAND cmd /c mklink /J "${shim_link_native}" "${shim_target_native}"
+                    RESULT_VARIABLE shim_rc OUTPUT_QUIET)
+            if (NOT shim_rc EQUAL 0)
+                message(FATAL_ERROR "junction failed: ${shim_link_native}")
+            endif()
+        else()
+            file(CREATE_LINK ${CMAKE_HOME_DIRECTORY}/${shim_target} ${WEBRTC_SHIMS}/${shim_link} SYMBOLIC)
+        endif()
     endif()
 endforeach()
 

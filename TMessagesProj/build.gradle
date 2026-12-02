@@ -155,6 +155,20 @@ android {
     defaultConfig {
         minSdk 23
 
+        // SaveContent: our own api_id/api_hash, read from ../secrets.properties
+        // (outside the published source). Never Telegram's own id 4.
+        def sc = new Properties()
+        def scFile = rootProject.file('../secrets.properties')
+        if (!scFile.exists()) {
+            throw new GradleException("secrets.properties is missing: " + scFile)
+        }
+        scFile.withInputStream { sc.load(it) }
+        if (!(sc['APP_ID'] ==~ /\d+/) || !(sc['APP_HASH'] ==~ /[0-9a-f]{32}/)) {
+            throw new GradleException("secrets.properties needs APP_ID and APP_HASH")
+        }
+        buildConfigField "int", "SC_APP_ID", sc['APP_ID']
+        buildConfigField "String", "SC_APP_HASH", "\"" + sc['APP_HASH'] + "\""
+
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
 
         multiDexEnabled true
