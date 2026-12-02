@@ -4549,6 +4549,9 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isChatNoForwards(TLRPC.Chat chat) {
+        if (SaveContent.UNLOCK_PROTECTED) {
+            return false;
+        }
         if (chat == null) {
             return false;
         }
@@ -4574,6 +4577,9 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isUserNoForwards(TLRPC.UserFull userFull) {
+        if (SaveContent.UNLOCK_PROTECTED) {
+            return false;
+        }
         if (userFull == null) {
             return false;
         }

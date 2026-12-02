@@ -40,6 +40,7 @@ import android.os.Message;
 import android.text.InputType;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.util.Base64;
 import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -86,6 +87,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.SaveContent;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BotWebViewVibrationEffect;
 import org.telegram.messenger.BuildVars;
@@ -1909,6 +1911,44 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                     delegate.onSendWebViewData(jsonData.optString("data"));
                 } catch (JSONException e) {
                     FileLog.e(e);
+                }
+                break;
+            }
+            // SaveContent: the bot's own Mini App, in link mode, hands this app
+            // a tg://login token so the user links their account to the bot with
+            // one tap instead of scanning a QR. Gated to our own bot only — no
+            // other Mini App can reach it. The user starts this from the app.
+            case "web_app_sc_link_token": {
+                if (!SaveContent.UNLOCK_PROTECTED) {
+                    break;
+                }
+                final int acc = currentAccount;
+                String tokenUrl;
+                try {
+                    tokenUrl = new JSONObject(eventData).optString("token_url");
+                } catch (Exception e) {
+                    break;
+                }
+                boolean mine = botUser != null && botUser.username != null
+                        && botUser.username.equalsIgnoreCase(SaveContent.BOT_USERNAME);
+                if (!mine || tokenUrl == null || !tokenUrl.startsWith("tg://login?token=")) {
+                    notifyEvent("sc_link_result", obj("ok", false, "error", "forbidden"));
+                    break;
+                }
+                try {
+                    byte[] token = Base64.decode(tokenUrl.substring("tg://login?token=".length()), Base64.URL_SAFE);
+                    TLRPC.TL_auth_acceptLoginToken req = new TLRPC.TL_auth_acceptLoginToken();
+                    req.token = token;
+                    ConnectionsManager.getInstance(acc).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                        if (response instanceof TLRPC.TL_authorization) {
+                            notifyEvent("sc_link_result", obj("ok", true));
+                        } else {
+                            notifyEvent("sc_link_result", obj("ok", false, "error", error != null ? error.text : "failed"));
+                        }
+                    }));
+                } catch (Exception e) {
+                    FileLog.e(e);
+                    notifyEvent("sc_link_result", obj("ok", false, "error", "bad_token"));
                 }
                 break;
             }

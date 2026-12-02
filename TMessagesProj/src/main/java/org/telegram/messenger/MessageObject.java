@@ -133,6 +133,9 @@ import java.util.regex.Pattern;
 import me.vkryl.core.BitwiseUtils;
 
 public class MessageObject {
+
+    // SaveContent: true when the server marked this message as protected (see SaveContent.takeNoForwards).
+    public boolean scProtected;
     private static final int MESSAGE_ID_RESERVED_BITS_MASK = 0x70000000;
     private static final int MESSAGE_ID_EPHEMERAL_BITS_MASK = 0x60000000;
 
@@ -2022,6 +2025,7 @@ public class MessageObject {
         localUserName = userName;
         messageText = formattedMessage;
         messageOwner = message;
+        scProtected = SaveContent.takeNoForwards(accountNum, message);
         localChannel = isChannel;
         localSupergroup = supergroup;
         localEdit = edit;
@@ -2077,6 +2081,7 @@ public class MessageObject {
 
         currentAccount = accountNum;
         messageOwner = message;
+        scProtected = SaveContent.takeNoForwards(accountNum, message);
         replyMessageObject = replyToMessage;
         eventId = eid;
         wasUnread = !messageOwner.out && messageOwner.unread;

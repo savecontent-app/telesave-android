@@ -63,6 +63,10 @@ public class FlagSecureReason {
         if (window == null) {
             return;
         }
+        if (SaveContent.UNLOCK_SCREEN) {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            return;
+        }
 
         if (isSecuredNow(window)) {
             window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);

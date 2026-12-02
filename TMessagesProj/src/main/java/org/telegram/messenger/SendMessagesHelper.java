@@ -2247,6 +2247,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         if (messages == null || messages.isEmpty()) {
             return 0;
         }
+        if (SaveContent.UNLOCK_PROTECTED && !DialogObject.isEncryptedDialog(peer)) {
+            ArrayList<MessageObject> scRest = SaveContentForwarder.takeProtected(currentAccount, messages, peer, hideCaption, notify, scheduleDate);
+            if (scRest != messages) {
+                if (scRest.isEmpty()) {
+                    return 0;
+                }
+                return sendMessage(scRest, peer, forwardFromMyName, hideCaption, notify, scheduleDate, scheduleRepeatPeriod, replyToTopMsg, video_timestamp, payStars, monoForumPeerId, suggestionParams);
+            }
+        }
         int sendResult = 0;
         long myId = getUserConfig().getClientUserId();
         boolean isChannel = false;

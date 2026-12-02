@@ -72,6 +72,7 @@ import android.widget.TextView;
 import androidx.media3.common.C;
 import androidx.media3.exoplayer.ExoPlayer;
 
+import org.telegram.messenger.SaveContent;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.ImageLocation;
@@ -965,8 +966,10 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
                 WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR |
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE |
                 WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS;
-        windowLayoutParams.flags |= WindowManager.LayoutParams.FLAG_SECURE;
-        AndroidUtilities.logFlagSecure();
+        if (!SaveContent.UNLOCK_SCREEN) {
+            windowLayoutParams.flags |= WindowManager.LayoutParams.FLAG_SECURE;
+            AndroidUtilities.logFlagSecure();
+        }
         centerImage.setParentView(containerView);
         centerImage.setForceCrossfade(true);
 
@@ -1370,6 +1373,48 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
     private Runnable onClose;
     private boolean ignoreDelete;
 
+    // SaveContent: keep a copy of view-once / timed media in the gallery when it is opened.
+    private void scAutoSave(MessageObject messageObject, TLRPC.Document document) {
+        if (!SaveContent.UNLOCK_SELF_DESTRUCT || parentActivity == null || messageObject == null) {
+            return;
+        }
+        try {
+            if (document != null) {
+                File plain = null;
+                if (messageObject.messageOwner.attachPath != null) {
+                    File f = new File(messageObject.messageOwner.attachPath);
+                    if (f.exists() && f.length() > 0) {
+                        plain = f;
+                    }
+                }
+                File file = messageObject.isLivePhoto() ? FileLoader.getInstance(currentAccount).getPathToAttach(document, null, true) : FileLoader.getInstance(currentAccount).getPathToMessage(messageObject.messageOwner);
+                if (plain == null && file != null && file.exists() && file.length() > 0) {
+                    plain = file;
+                }
+                File enc = file != null ? new File(file.getAbsolutePath() + ".enc") : null;
+                SaveContent.saveSelfDestructVideo(parentActivity, plain, enc);
+            } else {
+                scSavePhotoLater(messageObject, 20);
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+    }
+
+    private void scSavePhotoLater(MessageObject messageObject, int tries) {
+        AndroidUtilities.runOnUIThread(() -> {
+            if (currentMessageObject != messageObject || parentActivity == null) {
+                return;
+            }
+            android.graphics.Bitmap bitmap = centerImage.hasNotThumb() ? centerImage.getBitmap() : null;
+            if (bitmap != null) {
+                SaveContent.saveSelfDestructPhoto(parentActivity, bitmap);
+            } else if (tries > 0) {
+                scSavePhotoLater(messageObject, tries - 1);
+            }
+        }, 300);
+    }
+
     public void openMedia(MessageObject messageObject, PhotoViewer.PhotoViewerProvider provider, Runnable onOpen, Runnable onClose) {
         if (parentActivity == null || messageObject == null || !messageObject.needDrawBluredPreview() || provider == null) {
             return;
@@ -1537,6 +1582,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         }
         setCurrentCaption(messageObject, "", false, false);
         setCurrentCaption(messageObject, messageObject.caption, false, true);
+        scAutoSave(messageObject, document);
         toggleActionBar(true, false);
         showPlayButton(false, false);
         playButtonDrawable.setPause(true);

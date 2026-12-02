@@ -1,0 +1,160 @@
+package org.telegram.messenger;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.Toast;
+
+import org.telegram.messenger.secretmedia.EncryptedFileInputStream;
+import org.telegram.tgnet.TLRPC;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * SaveContent switches and helpers.
+ *
+ * UNLOCK_PROTECTED     - save, copy and forward posts from chats with "restrict saving content".
+ * UNLOCK_SCREEN        - allow screenshots and screen recording everywhere.
+ * UNLOCK_SELF_DESTRUCT - keep a copy of view-once and timed media (incl. secret chats) in the gallery.
+ *
+ * UNLOCK_SELF_DESTRUCT is for the owner's private test build only: turn it off before any public build.
+ */
+public class SaveContent {
+
+    public static final boolean UNLOCK_PROTECTED = true;
+    public static final boolean UNLOCK_SCREEN = true;
+    public static final boolean UNLOCK_SELF_DESTRUCT = true;
+
+    // Our own bot. The link bridge (BotWebViewContainer) only accepts a login
+    // token when the open Mini App belongs to this exact bot, so no other Mini
+    // App can reach it. Compared case-insensitively.
+    public static final String BOT_USERNAME = "SaveContent_resRoBot";
+
+    // Messages that came from the server marked as protected, before the flag was cleared for the UI.
+    private static final Set<String> protectedMessages = Collections.synchronizedSet(new HashSet<>());
+
+    private static String key(int account, long dialogId, int id) {
+        return account + "_" + dialogId + "_" + id;
+    }
+
+    /** Called from MessageObject: remembers the real flag, then clears it so the UI offers save/copy/forward. */
+    public static boolean takeNoForwards(int account, TLRPC.Message message) {
+        if (message == null || !message.noforwards) {
+            return false;
+        }
+        if (UNLOCK_PROTECTED) {
+            protectedMessages.add(key(account, MessageObject.getDialogId(message), message.id));
+            message.noforwards = false;
+        }
+        return true;
+    }
+
+    /** True when Telegram's servers would refuse a normal forward of this message. */
+    public static boolean isReallyProtected(int account, MessageObject m) {
+        if (m == null || m.messageOwner == null) {
+            return false;
+        }
+        if (m.scProtected || m.messageOwner.noforwards) {
+            return true;
+        }
+        long did = m.getDialogId();
+        if (protectedMessages.contains(key(account, did, m.getId()))) {
+            return true;
+        }
+        MessagesController mc = MessagesController.getInstance(account);
+        if (did < 0) {
+            TLRPC.Chat chat = mc.getChat(-did);
+            if (chat != null) {
+                if (chat.noforwards) {
+                    return true;
+                }
+                if (chat.migrated_to != null) {
+                    TLRPC.Chat to = mc.getChat(chat.migrated_to.channel_id);
+                    if (to != null && to.noforwards) {
+                        return true;
+                    }
+                }
+            }
+        } else if (did > 0) {
+            TLRPC.UserFull uf = mc.getUserFull(did);
+            if (uf != null && (uf.noforwards_my_enabled || uf.noforwards_peer_enabled)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void toast(String text) {
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                Toast.makeText(ApplicationLoader.applicationContext, text, Toast.LENGTH_SHORT).show();
+            } catch (Exception ignore) {
+            }
+        });
+    }
+
+    private static File exportDir() {
+        File dir = new File(ApplicationLoader.applicationContext.getExternalCacheDir(), "sc_export");
+        dir.mkdirs();
+        return dir;
+    }
+
+    /** Saves the decoded picture of a view-once / timed photo to the gallery. */
+    public static void saveSelfDestructPhoto(Context context, Bitmap bitmap) {
+        if (!UNLOCK_SELF_DESTRUCT || bitmap == null || bitmap.isRecycled()) {
+            return;
+        }
+        final Bitmap copy;
+        try {
+            copy = bitmap.copy(Bitmap.Config.ARGB_8888, false);
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return;
+        }
+        Utilities.globalQueue.postRunnable(() -> {
+            try {
+                File out = new File(exportDir(), "sc_" + System.currentTimeMillis() + ".jpg");
+                try (FileOutputStream fos = new FileOutputStream(out)) {
+                    copy.compress(Bitmap.CompressFormat.JPEG, 95, fos);
+                }
+                copy.recycle();
+                AndroidUtilities.runOnUIThread(() -> MediaController.saveFile(out.getAbsolutePath(), context, 0, null, null, uri -> toast("✅ انحفظت الصورة بالمعرض"), false));
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        });
+    }
+
+    /** Saves a view-once / timed video to the gallery, decrypting it first when it is stored encrypted. */
+    public static void saveSelfDestructVideo(Context context, File plain, File encrypted) {
+        if (!UNLOCK_SELF_DESTRUCT) {
+            return;
+        }
+        Utilities.globalQueue.postRunnable(() -> {
+            try {
+                File out = new File(exportDir(), "sc_" + System.currentTimeMillis() + ".mp4");
+                if (plain != null && plain.exists() && plain.length() > 0) {
+                    AndroidUtilities.copyFile(plain, out);
+                } else if (encrypted != null && encrypted.exists()) {
+                    File keyFile = new File(FileLoader.getInternalCacheDir(), encrypted.getName() + ".key");
+                    try (InputStream in = new EncryptedFileInputStream(encrypted, keyFile); FileOutputStream fos = new FileOutputStream(out)) {
+                        byte[] buf = new byte[64 * 1024];
+                        int n;
+                        while ((n = in.read(buf, 0, buf.length)) > 0) {
+                            fos.write(buf, 0, n);
+                        }
+                    }
+                } else {
+                    return;
+                }
+                AndroidUtilities.runOnUIThread(() -> MediaController.saveFile(out.getAbsolutePath(), context, 1, null, null, uri -> toast("✅ انحفظ الفيديو بالمعرض"), false));
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        });
+    }
+}
