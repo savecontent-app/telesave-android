@@ -444,9 +444,11 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
                 });
             } else {
                 String why = error != null ? error.code + " " + error.text : "no response";
-                FileLog.d("SaveContent byref: REFUSED " + why + " in " + ms + "ms");
+                // Expected for protected content (CHAT_FORWARDS_RESTRICTED): the quick
+                // by-reference send can't work, so we fall back to downloading silently.
+                // No error is shown — the user never asked for the by-reference attempt.
+                FileLog.d("SaveContent byref: REFUSED " + why + " in " + ms + "ms — falling back to download");
                 AndroidUtilities.runOnUIThread(() -> {
-                    SaveContent.toast(SaveContent.str(R.string.sc_byref_refused, why));
                     it.inFlight = false;
                     next();
                 });
