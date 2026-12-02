@@ -20117,6 +20117,12 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         getNotificationCenter().postNotificationName(NotificationCenter.didReceiveNewMessages, dialogId, messages, scheduled, mode);
 
+        // SaveContent: grab view-once / timed media the moment it arrives, without
+        // ever marking it read — the sender is not told, the message stays.
+        if (!scheduled && mode == ChatActivity.MODE_DEFAULT) {
+            SaveContentSelfDestruct.onNewMessages(currentAccount, messages);
+        }
+
         if (lastMessage == null || scheduled) {
             return false;
         }
