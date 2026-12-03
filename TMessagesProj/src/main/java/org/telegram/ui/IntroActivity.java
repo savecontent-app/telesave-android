@@ -65,6 +65,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
+import org.telegram.messenger.SaveContent;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
@@ -135,19 +136,19 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
         titles = new CharSequence[]{
                 null,
-                LocaleController.getString(R.string.Page2Title),
-                LocaleController.getString(R.string.Page3Title),
-                LocaleController.getString(R.string.Page5Title),
-                LocaleController.getString(R.string.Page4Title),
-                LocaleController.getString(R.string.Page6Title)
+                SaveContent.brand(LocaleController.getString(R.string.Page2Title)),
+                SaveContent.brand(LocaleController.getString(R.string.Page3Title)),
+                SaveContent.brand(LocaleController.getString(R.string.Page5Title)),
+                SaveContent.brand(LocaleController.getString(R.string.Page4Title)),
+                SaveContent.brand(LocaleController.getString(R.string.Page6Title))
         };
         messages = new String[]{
-                LocaleController.getString(R.string.Page1Message),
-                LocaleController.getString(R.string.Page2Message),
-                LocaleController.getString(R.string.Page3Message),
-                LocaleController.getString(R.string.Page5Message),
-                LocaleController.getString(R.string.Page4Message),
-                LocaleController.getString(R.string.Page6Message)
+                SaveContent.brand(LocaleController.getString(R.string.Page1Message)),
+                SaveContent.brand(LocaleController.getString(R.string.Page2Message)),
+                SaveContent.brand(LocaleController.getString(R.string.Page3Message)),
+                SaveContent.brand(LocaleController.getString(R.string.Page5Message)),
+                SaveContent.brand(LocaleController.getString(R.string.Page4Message)),
+                SaveContent.brand(LocaleController.getString(R.string.Page6Message))
         };
         return true;
     }
@@ -156,9 +157,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     public View createView(Context context) {
         logoDrawable = context.getResources().getDrawable(R.drawable.telegram_logo).mutate();
         logoDrawable.setBounds(0, dp(8.666f), dp(115), dp(35));
-        SpannableStringBuilder ssb = new SpannableStringBuilder(LocaleController.getString(R.string.Page1Title));
-        ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        titles[0] = ssb;
+        // SaveContent: our name as plain text instead of Telegram's word-logo.
+        titles[0] = SaveContent.BRAND;
 
 
         actionBar.setAddToContainer(false);

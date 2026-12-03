@@ -108,6 +108,39 @@ public class SaveContent {
         }
     }
 
+    // The name shown instead of "Telegram" on our own screens (the intro).
+    public static final String BRAND = "TeleSave";
+
+    // How language packs spell Telegram's name. Only used on screens about the
+    // app itself; Telegram's services (Premium, Stars, ...) keep their names.
+    private static final String[] TELEGRAM_NAMES = {
+            "Telegram", "TELEGRAM",
+            "تيليجرام", // تيليجرام
+            "تيليغرام", // تيليغرام
+            "تليجرام",       // تليجرام
+            "تلغرام",             // تلغرام
+            "تلجرام",             // تلجرام
+            "تلگرام",             // تلگرام
+            "تێلێگرام", // تێلێگرام
+            "טלגרם",                   // טלגרם
+            "Телеграм", // Телеграм
+            "टेलीग्राम", // टेलीग्राम
+            "텔레그램",                          // 텔레그램
+    };
+
+    /** The text with Telegram's name replaced by ours. */
+    public static String brand(String text) {
+        if (text == null) {
+            return null;
+        }
+        for (String name : TELEGRAM_NAMES) {
+            if (text.contains(name)) {
+                text = text.replace(name, BRAND);
+            }
+        }
+        return text;
+    }
+
     public static void toast(String text) {
         AndroidUtilities.runOnUIThread(() -> {
             try {
