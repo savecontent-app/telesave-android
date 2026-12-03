@@ -44,19 +44,40 @@ android {
         localeFilters += ["zz"]
     }
 
+    // SaveContent: every build is signed with our own key, read from
+    // ../secrets.properties (outside the published source). Telegram's
+    // release.keystore in this repo is public (password "android"), so anyone
+    // could sign a fake "update" with it. Android only accepts an update signed
+    // with the same key, so losing keys/savecontent-release.jks ends updates.
+    def scSign = new Properties()
+    def scSignFile = rootProject.file('../secrets.properties')
+    if (!scSignFile.exists()) {
+        throw new GradleException("secrets.properties is missing: " + scSignFile)
+    }
+    scSignFile.withInputStream { scSign.load(it) }
+    ['SIGN_STORE_FILE', 'SIGN_KEY_ALIAS', 'SIGN_STORE_PASSWORD', 'SIGN_KEY_PASSWORD'].each {
+        if (!scSign[it]) {
+            throw new GradleException("secrets.properties needs " + it)
+        }
+    }
+    def scStore = new File(scSignFile.parentFile, scSign['SIGN_STORE_FILE'])
+    if (!scStore.exists()) {
+        throw new GradleException("signing key is missing: " + scStore)
+    }
+
     signingConfigs {
         debug {
-            storeFile file("../TMessagesProj/config/release.keystore")
-            storePassword RELEASE_STORE_PASSWORD
-            keyAlias RELEASE_KEY_ALIAS
-            keyPassword RELEASE_KEY_PASSWORD
+            storeFile scStore
+            storePassword scSign['SIGN_STORE_PASSWORD']
+            keyAlias scSign['SIGN_KEY_ALIAS']
+            keyPassword scSign['SIGN_KEY_PASSWORD']
         }
 
         release {
-            storeFile file("../TMessagesProj/config/release.keystore")
-            storePassword RELEASE_STORE_PASSWORD
-            keyAlias RELEASE_KEY_ALIAS
-            keyPassword RELEASE_KEY_PASSWORD
+            storeFile scStore
+            storePassword scSign['SIGN_STORE_PASSWORD']
+            keyAlias scSign['SIGN_KEY_ALIAS']
+            keyPassword scSign['SIGN_KEY_PASSWORD']
         }
     }
 
