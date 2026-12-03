@@ -792,14 +792,16 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             loadTexture(R.drawable.intro_powerful_star, 18);
             loadTexture(R.drawable.intro_private_door, 19);
             loadTexture(R.drawable.intro_private_screw, 20);
-            loadTexture(R.drawable.intro_tg_plane, 21);
+            // SaveContent: no Telegram paper plane — an empty texture in its place.
+            loadTexture(v -> Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888), 21);
+            // SaveContent: the bot's logo instead of Telegram's blue circle.
             loadTexture(v -> {
-                Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                paint.setColor(ThemeColors.TELEGRAM_COLOR); // It's logo color, it should not be colored by the theme
                 int size = dp(ICON_HEIGHT_DP);
                 Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
                 Canvas c = new Canvas(bm);
-                c.drawCircle(size / 2f, size / 2f, size / 2f, paint);
+                Drawable logo = getParentActivity().getResources().getDrawable(R.drawable.sc_intro_logo);
+                logo.setBounds(0, 0, size, size);
+                logo.draw(c);
                 return bm;
             }, 22);
             loadTexture(telegramMaskProvider, 23);

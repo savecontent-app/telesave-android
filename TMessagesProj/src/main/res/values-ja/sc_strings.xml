@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">保護されたコンテンツを転送</string>
     <string name="sc_fwd_count">投稿数: %1$d</string>
     <string name="sc_fwd_size">サイズ: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ サーバー経由: SaveContent のサーバーがダウンロードとアップロードを行い、スマホの通信量はかかりません（ボットのプランにカウントされます）。</string>
+    <string name="sc_fwd_server_info">⚡ サーバー経由: TeleSave のサーバーがダウンロードとアップロードを行い、スマホの通信量はかかりません（ボットのプランにカウントされます）。</string>
     <string name="sc_fwd_phone_info">📱 スマホから: スマホでファイルをダウンロードして再アップロードします。</string>
     <string name="sc_fwd_server">⚡ サーバー経由</string>
     <string name="sc_fwd_phone">📱 スマホから</string>

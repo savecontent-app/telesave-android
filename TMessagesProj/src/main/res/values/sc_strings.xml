@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Forward protected content</string>
     <string name="sc_fwd_count">Posts: %1$d</string>
     <string name="sc_fwd_size">Size: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Through the server: SaveContent’s servers download and upload it, and your phone uses no data (it counts toward your plan in the bot).</string>
+    <string name="sc_fwd_server_info">⚡ Through the server: TeleSave’s servers download and upload it, and your phone uses no data (it counts toward your plan in the bot).</string>
     <string name="sc_fwd_phone_info">📱 From the phone: your phone downloads the file and uploads it again.</string>
     <string name="sc_fwd_server">⚡ Through the server</string>
     <string name="sc_fwd_phone">📱 From the phone</string>

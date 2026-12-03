@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">SaveContent</string>
-    <string name="AppNameBeta">SaveContent Beta</string>
+    <string name="AppName">TeleSave</string>
+    <string name="AppNameBeta">TeleSave Beta</string>
     <string name="LanguageName">Українська</string>
     <string name="English">Англійська</string>
     <string name="LanguageNameInEnglish">Ukrainian</string>

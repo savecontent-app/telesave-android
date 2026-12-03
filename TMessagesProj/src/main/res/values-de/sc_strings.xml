@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Geschützte Inhalte weiterleiten</string>
     <string name="sc_fwd_count">Beiträge: %1$d</string>
     <string name="sc_fwd_size">Größe: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Über den Server: Die SaveContent-Server laden die Datei herunter und wieder hoch, dein Handy verbraucht keine Daten (zählt zu deinem Plan im Bot).</string>
+    <string name="sc_fwd_server_info">⚡ Über den Server: Die TeleSave-Server laden die Datei herunter und wieder hoch, dein Handy verbraucht keine Daten (zählt zu deinem Plan im Bot).</string>
     <string name="sc_fwd_phone_info">📱 Vom Handy: Dein Handy lädt die Datei herunter und wieder hoch.</string>
     <string name="sc_fwd_server">⚡ Über den Server</string>
     <string name="sc_fwd_phone">📱 Vom Handy</string>

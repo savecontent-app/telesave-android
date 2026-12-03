@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Encaminhar conteúdo protegido</string>
     <string name="sc_fwd_count">Publicações: %1$d</string>
     <string name="sc_fwd_size">Tamanho: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Pelo servidor: os servidores do SaveContent baixam e enviam o arquivo, e seu celular não usa dados (conta no seu plano no bot).</string>
+    <string name="sc_fwd_server_info">⚡ Pelo servidor: os servidores do TeleSave baixam e enviam o arquivo, e seu celular não usa dados (conta no seu plano no bot).</string>
     <string name="sc_fwd_phone_info">📱 Pelo celular: seu celular baixa o arquivo e envia de novo.</string>
     <string name="sc_fwd_server">⚡ Pelo servidor</string>
     <string name="sc_fwd_phone">📱 Pelo celular</string>

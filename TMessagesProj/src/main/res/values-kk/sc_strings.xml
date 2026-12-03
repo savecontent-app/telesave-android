@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Қорғалған мазмұнды жіберу</string>
     <string name="sc_fwd_count">Жазбалар: %1$d</string>
     <string name="sc_fwd_size">Өлшемі: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Сервер арқылы: SaveContent серверлері файлды жүктеп алып, қайта жүктейді, телефоныңыз трафик жұмсамайды (боттағы тарифіңізден есептеледі).</string>
+    <string name="sc_fwd_server_info">⚡ Сервер арқылы: TeleSave серверлері файлды жүктеп алып, қайта жүктейді, телефоныңыз трафик жұмсамайды (боттағы тарифіңізден есептеледі).</string>
     <string name="sc_fwd_phone_info">📱 Телефоннан: телефоныңыз файлды жүктеп алып, қайта жібереді.</string>
     <string name="sc_fwd_server">⚡ Сервер арқылы</string>
     <string name="sc_fwd_phone">📱 Телефоннан</string>

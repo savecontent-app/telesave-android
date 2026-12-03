@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">تحويل محتوى محمي</string>
     <string name="sc_fwd_count">عدد المنشورات: %1$d</string>
     <string name="sc_fwd_size">الحجم: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ عبر الخادم: تنزّل خوادم SaveContent الملف وترفعه، ولا يستهلك هاتفك الإنترنت (يُحتسب من خطتك في البوت).</string>
+    <string name="sc_fwd_server_info">⚡ عبر الخادم: تنزّل خوادم TeleSave الملف وترفعه، ولا يستهلك هاتفك الإنترنت (يُحتسب من خطتك في البوت).</string>
     <string name="sc_fwd_phone_info">📱 من الهاتف: ينزّل هاتفك الملف ثم يرفعه من جديد.</string>
     <string name="sc_fwd_server">⚡ عبر الخادم</string>
     <string name="sc_fwd_phone">📱 من الهاتف</string>

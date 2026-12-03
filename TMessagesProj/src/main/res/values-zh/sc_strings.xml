@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">转发受保护的内容</string>
     <string name="sc_fwd_count">帖子数：%1$d</string>
     <string name="sc_fwd_size">大小：%1$s</string>
-    <string name="sc_fwd_server_info">⚡ 通过服务器：由 SaveContent 的服务器下载并重新上传，你的手机不消耗流量（计入你在机器人中的套餐）。</string>
+    <string name="sc_fwd_server_info">⚡ 通过服务器：由 TeleSave 的服务器下载并重新上传，你的手机不消耗流量（计入你在机器人中的套餐）。</string>
     <string name="sc_fwd_phone_info">📱 通过手机：由你的手机下载文件并重新上传。</string>
     <string name="sc_fwd_server">⚡ 通过服务器</string>
     <string name="sc_fwd_phone">📱 通过手机</string>

@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Przekaż chronioną treść</string>
     <string name="sc_fwd_count">Posty: %1$d</string>
     <string name="sc_fwd_size">Rozmiar: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Przez serwer: serwery SaveContent pobierają i wysyłają plik, a telefon nie zużywa danych (liczy się do Twojego planu w bocie).</string>
+    <string name="sc_fwd_server_info">⚡ Przez serwer: serwery TeleSave pobierają i wysyłają plik, a telefon nie zużywa danych (liczy się do Twojego planu w bocie).</string>
     <string name="sc_fwd_phone_info">📱 Z telefonu: telefon pobiera plik i wysyła go ponownie.</string>
     <string name="sc_fwd_server">⚡ Przez serwer</string>
     <string name="sc_fwd_phone">📱 Z telefonu</string>

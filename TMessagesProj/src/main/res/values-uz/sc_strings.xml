@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Himoyalangan kontentni uzatish</string>
     <string name="sc_fwd_count">Postlar: %1$d</string>
     <string name="sc_fwd_size">Hajmi: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Server orqali: SaveContent serverlari faylni yuklab olib, qayta yuklaydi, telefoningiz internet sarflamaydi (botdagi tarifingizdan hisoblanadi).</string>
+    <string name="sc_fwd_server_info">⚡ Server orqali: TeleSave serverlari faylni yuklab olib, qayta yuklaydi, telefoningiz internet sarflamaydi (botdagi tarifingizdan hisoblanadi).</string>
     <string name="sc_fwd_phone_info">📱 Telefondan: telefoningiz faylni yuklab olib, qayta yuklaydi.</string>
     <string name="sc_fwd_server">⚡ Server orqali</string>
     <string name="sc_fwd_phone">📱 Telefondan</string>

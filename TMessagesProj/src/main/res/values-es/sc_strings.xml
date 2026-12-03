@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Reenviar contenido protegido</string>
     <string name="sc_fwd_count">Publicaciones: %1$d</string>
     <string name="sc_fwd_size">Tamaño: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Por el servidor: los servidores de SaveContent lo descargan y lo suben, y tu teléfono no usa datos (cuenta para tu plan en el bot).</string>
+    <string name="sc_fwd_server_info">⚡ Por el servidor: los servidores de TeleSave lo descargan y lo suben, y tu teléfono no usa datos (cuenta para tu plan en el bot).</string>
     <string name="sc_fwd_phone_info">📱 Desde el teléfono: tu teléfono descarga el archivo y lo vuelve a subir.</string>
     <string name="sc_fwd_server">⚡ Por el servidor</string>
     <string name="sc_fwd_phone">📱 Desde el teléfono</string>

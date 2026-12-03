@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Transférer un contenu protégé</string>
     <string name="sc_fwd_count">Publications : %1$d</string>
     <string name="sc_fwd_size">Taille : %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Par le serveur : les serveurs de SaveContent téléchargent et renvoient le fichier, votre téléphone n’utilise aucune donnée (compte dans votre forfait du bot).</string>
+    <string name="sc_fwd_server_info">⚡ Par le serveur : les serveurs de TeleSave téléchargent et renvoient le fichier, votre téléphone n’utilise aucune donnée (compte dans votre forfait du bot).</string>
     <string name="sc_fwd_phone_info">📱 Depuis le téléphone : votre téléphone télécharge le fichier puis le renvoie.</string>
     <string name="sc_fwd_server">⚡ Par le serveur</string>
     <string name="sc_fwd_phone">📱 Depuis le téléphone</string>

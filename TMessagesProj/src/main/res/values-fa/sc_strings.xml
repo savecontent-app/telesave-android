@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">ارسال محتوای محافظت‌شده</string>
     <string name="sc_fwd_count">تعداد پست‌ها: %1$d</string>
     <string name="sc_fwd_size">حجم: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ از طریق سرور: سرورهای SaveContent فایل را دانلود و آپلود می‌کنند و گوشی شما اینترنت مصرف نمی‌کند (از طرح شما در ربات کم می‌شود).</string>
+    <string name="sc_fwd_server_info">⚡ از طریق سرور: سرورهای TeleSave فایل را دانلود و آپلود می‌کنند و گوشی شما اینترنت مصرف نمی‌کند (از طرح شما در ربات کم می‌شود).</string>
     <string name="sc_fwd_phone_info">📱 از گوشی: گوشی شما فایل را دانلود و دوباره آپلود می‌کند.</string>
     <string name="sc_fwd_server">⚡ از طریق سرور</string>
     <string name="sc_fwd_phone">📱 از گوشی</string>

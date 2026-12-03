@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Beschermde inhoud doorsturen</string>
     <string name="sc_fwd_count">Berichten: %1$d</string>
     <string name="sc_fwd_size">Grootte: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Via de server: de servers van SaveContent downloaden en uploaden het, en je telefoon gebruikt geen data (telt mee voor je abonnement in de bot).</string>
+    <string name="sc_fwd_server_info">⚡ Via de server: de servers van TeleSave downloaden en uploaden het, en je telefoon gebruikt geen data (telt mee voor je abonnement in de bot).</string>
     <string name="sc_fwd_phone_info">📱 Vanaf de telefoon: je telefoon downloadt het bestand en uploadt het opnieuw.</string>
     <string name="sc_fwd_server">⚡ Via de server</string>
     <string name="sc_fwd_phone">📱 Vanaf de telefoon</string>

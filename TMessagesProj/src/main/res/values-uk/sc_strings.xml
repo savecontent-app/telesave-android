@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Переслати захищений вміст</string>
     <string name="sc_fwd_count">Публікацій: %1$d</string>
     <string name="sc_fwd_size">Розмір: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Через сервер: сервери SaveContent завантажують і вивантажують файл, а телефон не витрачає трафік (рахується у ваш тариф у боті).</string>
+    <string name="sc_fwd_server_info">⚡ Через сервер: сервери TeleSave завантажують і вивантажують файл, а телефон не витрачає трафік (рахується у ваш тариф у боті).</string>
     <string name="sc_fwd_phone_info">📱 З телефона: телефон завантажує файл і вивантажує його знову.</string>
     <string name="sc_fwd_server">⚡ Через сервер</string>
     <string name="sc_fwd_phone">📱 З телефона</string>

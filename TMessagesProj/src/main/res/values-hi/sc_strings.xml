@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">सुरक्षित सामग्री फ़ॉरवर्ड करें</string>
     <string name="sc_fwd_count">पोस्ट: %1$d</string>
     <string name="sc_fwd_size">आकार: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ सर्वर से: SaveContent के सर्वर फ़ाइल डाउनलोड और अपलोड करते हैं, आपका फ़ोन डेटा खर्च नहीं करता (बॉट में आपके प्लान में गिना जाता है)।</string>
+    <string name="sc_fwd_server_info">⚡ सर्वर से: TeleSave के सर्वर फ़ाइल डाउनलोड और अपलोड करते हैं, आपका फ़ोन डेटा खर्च नहीं करता (बॉट में आपके प्लान में गिना जाता है)।</string>
     <string name="sc_fwd_phone_info">📱 फ़ोन से: आपका फ़ोन फ़ाइल डाउनलोड करके फिर से अपलोड करता है।</string>
     <string name="sc_fwd_server">⚡ सर्वर से</string>
     <string name="sc_fwd_phone">📱 फ़ोन से</string>

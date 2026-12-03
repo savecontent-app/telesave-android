@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Korumalı içeriği ilet</string>
     <string name="sc_fwd_count">Gönderi: %1$d</string>
     <string name="sc_fwd_size">Boyut: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Sunucu üzerinden: SaveContent sunucuları dosyayı indirip yükler, telefonun internet harcamaz (bottaki planından düşer).</string>
+    <string name="sc_fwd_server_info">⚡ Sunucu üzerinden: TeleSave sunucuları dosyayı indirip yükler, telefonun internet harcamaz (bottaki planından düşer).</string>
     <string name="sc_fwd_phone_info">📱 Telefondan: telefonun dosyayı indirip yeniden yükler.</string>
     <string name="sc_fwd_server">⚡ Sunucu üzerinden</string>
     <string name="sc_fwd_phone">📱 Telefondan</string>

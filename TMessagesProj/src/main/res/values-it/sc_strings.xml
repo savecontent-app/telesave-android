@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Inoltra contenuti protetti</string>
     <string name="sc_fwd_count">Post: %1$d</string>
     <string name="sc_fwd_size">Dimensione: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Tramite il server: i server di SaveContent scaricano e ricaricano il file, e il tuo telefono non consuma dati (conta nel tuo piano nel bot).</string>
+    <string name="sc_fwd_server_info">⚡ Tramite il server: i server di TeleSave scaricano e ricaricano il file, e il tuo telefono non consuma dati (conta nel tuo piano nel bot).</string>
     <string name="sc_fwd_phone_info">📱 Dal telefono: il tuo telefono scarica il file e lo ricarica.</string>
     <string name="sc_fwd_server">⚡ Tramite il server</string>
     <string name="sc_fwd_phone">📱 Dal telefono</string>

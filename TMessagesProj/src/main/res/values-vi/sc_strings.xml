@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Chuyển tiếp nội dung được bảo vệ</string>
     <string name="sc_fwd_count">Số bài: %1$d</string>
     <string name="sc_fwd_size">Dung lượng: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Qua máy chủ: máy chủ của SaveContent tải xuống và tải lên, điện thoại của bạn không tốn dữ liệu (tính vào gói của bạn trong bot).</string>
+    <string name="sc_fwd_server_info">⚡ Qua máy chủ: máy chủ của TeleSave tải xuống và tải lên, điện thoại của bạn không tốn dữ liệu (tính vào gói của bạn trong bot).</string>
     <string name="sc_fwd_phone_info">📱 Từ điện thoại: điện thoại của bạn tải tệp xuống rồi tải lên lại.</string>
     <string name="sc_fwd_server">⚡ Qua máy chủ</string>
     <string name="sc_fwd_phone">📱 Từ điện thoại</string>

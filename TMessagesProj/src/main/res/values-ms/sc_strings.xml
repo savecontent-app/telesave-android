@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Majukan kandungan dilindungi</string>
     <string name="sc_fwd_count">Siaran: %1$d</string>
     <string name="sc_fwd_size">Saiz: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Melalui pelayan: pelayan SaveContent memuat turun dan memuat naiknya, dan telefon anda tidak menggunakan data (dikira dalam pelan anda di bot).</string>
+    <string name="sc_fwd_server_info">⚡ Melalui pelayan: pelayan TeleSave memuat turun dan memuat naiknya, dan telefon anda tidak menggunakan data (dikira dalam pelan anda di bot).</string>
     <string name="sc_fwd_phone_info">📱 Dari telefon: telefon anda memuat turun fail dan memuat naiknya semula.</string>
     <string name="sc_fwd_server">⚡ Melalui pelayan</string>
     <string name="sc_fwd_phone">📱 Dari telefon</string>

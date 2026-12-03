@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">ส่งต่อเนื้อหาที่ป้องกันไว้</string>
     <string name="sc_fwd_count">จำนวนโพสต์: %1$d</string>
     <string name="sc_fwd_size">ขนาด: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ ผ่านเซิร์ฟเวอร์: เซิร์ฟเวอร์ของ SaveContent ดาวน์โหลดและอัปโหลดให้ โทรศัพท์ของคุณไม่ใช้เน็ต (นับรวมในแพ็กเกจของคุณในบอท)</string>
+    <string name="sc_fwd_server_info">⚡ ผ่านเซิร์ฟเวอร์: เซิร์ฟเวอร์ของ TeleSave ดาวน์โหลดและอัปโหลดให้ โทรศัพท์ของคุณไม่ใช้เน็ต (นับรวมในแพ็กเกจของคุณในบอท)</string>
     <string name="sc_fwd_phone_info">📱 จากโทรศัพท์: โทรศัพท์ของคุณดาวน์โหลดไฟล์แล้วอัปโหลดใหม่</string>
     <string name="sc_fwd_server">⚡ ผ่านเซิร์ฟเวอร์</string>
     <string name="sc_fwd_phone">📱 จากโทรศัพท์</string>

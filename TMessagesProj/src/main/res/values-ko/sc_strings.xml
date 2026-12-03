@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">보호된 콘텐츠 전달</string>
     <string name="sc_fwd_count">게시물: %1$d</string>
     <string name="sc_fwd_size">크기: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ 서버로: SaveContent 서버가 내려받고 다시 올려서 휴대폰 데이터를 쓰지 않아요 (봇의 플랜에서 차감돼요).</string>
+    <string name="sc_fwd_server_info">⚡ 서버로: TeleSave 서버가 내려받고 다시 올려서 휴대폰 데이터를 쓰지 않아요 (봇의 플랜에서 차감돼요).</string>
     <string name="sc_fwd_phone_info">📱 휴대폰으로: 휴대폰이 파일을 내려받아 다시 올려요.</string>
     <string name="sc_fwd_server">⚡ 서버로</string>
     <string name="sc_fwd_phone">📱 휴대폰으로</string>

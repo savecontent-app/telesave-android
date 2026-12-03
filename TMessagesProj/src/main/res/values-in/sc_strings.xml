@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">Teruskan konten yang dilindungi</string>
     <string name="sc_fwd_count">Postingan: %1$d</string>
     <string name="sc_fwd_size">Ukuran: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ Lewat server: server SaveContent mengunduh dan mengunggahnya, dan ponselmu tidak memakai kuota (dihitung dari paketmu di bot).</string>
+    <string name="sc_fwd_server_info">⚡ Lewat server: server TeleSave mengunduh dan mengunggahnya, dan ponselmu tidak memakai kuota (dihitung dari paketmu di bot).</string>
     <string name="sc_fwd_phone_info">📱 Dari ponsel: ponselmu mengunduh file lalu mengunggahnya lagi.</string>
     <string name="sc_fwd_server">⚡ Lewat server</string>
     <string name="sc_fwd_phone">📱 Dari ponsel</string>

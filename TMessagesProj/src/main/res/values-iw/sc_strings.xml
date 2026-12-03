@@ -4,7 +4,7 @@
     <string name="sc_fwd_title">העברת תוכן מוגן</string>
     <string name="sc_fwd_count">פוסטים: %1$d</string>
     <string name="sc_fwd_size">גודל: %1$s</string>
-    <string name="sc_fwd_server_info">⚡ דרך השרת: השרתים של SaveContent מורידים ומעלים את הקובץ, והטלפון שלך לא צורך נתונים (נספר בתוכנית שלך בבוט).</string>
+    <string name="sc_fwd_server_info">⚡ דרך השרת: השרתים של TeleSave מורידים ומעלים את הקובץ, והטלפון שלך לא צורך נתונים (נספר בתוכנית שלך בבוט).</string>
     <string name="sc_fwd_phone_info">📱 מהטלפון: הטלפון שלך מוריד את הקובץ ומעלה אותו שוב.</string>
     <string name="sc_fwd_server">⚡ דרך השרת</string>
     <string name="sc_fwd_phone">📱 מהטלפון</string>
