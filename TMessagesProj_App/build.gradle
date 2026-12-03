@@ -17,6 +17,8 @@ configurations.all {
 
 dependencies {
     implementation project(':TMessagesProj')
+    // SaveContent: the update screen + APK install (copied from the standalone module) need it.
+    implementation 'androidx.core:core:1.16.0'
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     implementation files('../TMessagesProj/libs/libgsaverification-client.aar')
 }
@@ -162,12 +164,16 @@ android {
         }
     }
 
-    defaultConfig.versionCode = Integer.parseInt(APP_VERSION_CODE)
+    // SaveContent: Telegram's code x1000 + our release counter x10. The flavor
+    // then appends the ABI digit (afat = 9), so SC_BUILD=1 installs as
+    // 73710109, SC_BUILD=2 as 73710209. config app_update's "code" must be the
+    // FINAL number (read it from the APK with aapt), not this one.
+    defaultConfig.versionCode = Integer.parseInt(APP_VERSION_CODE) * 1000 + Integer.parseInt(SC_BUILD) * 10
 
     defaultConfig {
         minSdk 23
         targetSdk 36
-        versionName APP_VERSION_NAME
+        versionName APP_VERSION_NAME + "." + SC_BUILD
         ndkVersion "27.2.12479018"
 
         multiDexEnabled true

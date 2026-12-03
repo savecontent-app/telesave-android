@@ -135,6 +135,7 @@ import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.SharedConfig;
+import org.telegram.messenger.SaveContentUpdater;
 import org.telegram.messenger.SharedPrefsHelper;
 import org.telegram.messenger.TopicsController;
 import org.telegram.messenger.UserConfig;
@@ -1409,6 +1410,48 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
             rightActionBarLayout.getView().setVisibility(View.GONE);
             backgroundTablet.setVisibility(!actionBarLayout.getFragmentStack().isEmpty() ? View.GONE : View.VISIBLE);
+        }
+    }
+
+    // SaveContent: our updates come from the bot + our channel (SaveContentUpdater).
+    private void checkSaveContentUpdate(boolean force, Browser.Progress progress) {
+        final int account = currentAccount;
+        boolean started = SaveContentUpdater.check(account, force, res -> {
+            if (progress != null) {
+                progress.end();
+            }
+            if (res == null) {
+                if (progress != null) {
+                    BaseFragment fragment = getLastFragment();
+                    if (fragment != null) {
+                        BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.YourVersionIsLatest)).show();
+                    }
+                }
+                return;
+            }
+            TLRPC.TL_help_appUpdate pending = SharedConfig.pendingAppUpdate;
+            if (pending != null && res.version.equals(pending.version)) {
+                // Already known: keep the fresh document (its file reference) and say nothing.
+                pending.document = res.document;
+                pending.can_not_skip = res.can_not_skip;
+                SharedConfig.saveConfig();
+                if (res.can_not_skip) {
+                    showUpdateActivity(account, pending, false);
+                }
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.appUpdateAvailable);
+                return;
+            }
+            if (SharedConfig.setNewAppVersionAvailable(res)) {
+                if (res.can_not_skip) {
+                    showUpdateActivity(account, res, false);
+                } else {
+                    ApplicationLoader.applicationLoaderInstance.showUpdateAppPopup(LaunchActivity.this, res, account);
+                }
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.appUpdateAvailable);
+            }
+        });
+        if (!started && progress != null) {
+            progress.end();
         }
     }
 
@@ -6135,6 +6178,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     private boolean firstAppUpdateCheck = true;
     public void checkAppUpdate(boolean force, Browser.Progress progress) {
+        if (SaveContentUpdater.ENABLED) {
+            checkSaveContentUpdate(force, progress);
+            return;
+        }
         if (!ApplicationLoader.isStandaloneBuild() && !ApplicationLoader.isBetaBuild()) {
             return;
         }

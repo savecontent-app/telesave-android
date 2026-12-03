@@ -76,8 +76,9 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
         }
         String channel = SaveContentServer.channelOf(account, taken.get(0).getDialogId());
         Long dest = SaveContentServer.destOf(account, peer);
-        if (channel == null || dest == null) {
-            // Only the phone can do this one (basic group, private chat, secret chat).
+        if (channel == null || dest == null || !SaveContentUpdater.flag("server_forward")) {
+            // Only the phone can do this one (basic group, private chat, secret
+            // chat), or the bot switched server forwarding off remotely.
             getInstance(account).enqueue(taken, peer, hideCaption, notify, scheduleDate);
         } else {
             AndroidUtilities.runOnUIThread(() -> getInstance(account).choose(taken, peer, hideCaption, notify, scheduleDate, channel, dest));

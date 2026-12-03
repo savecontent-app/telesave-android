@@ -17,7 +17,7 @@ import java.util.Set;
  * is downloaded but never marked read, so the sender is not told it was opened
  * and the message stays in the chat as "not viewed". The user keeps a copy.
  *
- * This is the owner's private test build only (SaveContent.UNLOCK_SELF_DESTRUCT).
+ * On for everyone (owner's decision); the bot can switch it off remotely (flag view_once).
  */
 public class SaveContentSelfDestruct implements NotificationCenter.NotificationCenterDelegate {
 

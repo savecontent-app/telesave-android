@@ -21,13 +21,16 @@ import java.util.Set;
  * UNLOCK_SCREEN        - allow screenshots and screen recording everywhere.
  * UNLOCK_SELF_DESTRUCT - keep a copy of view-once and timed media (incl. secret chats) in the gallery.
  *
- * UNLOCK_SELF_DESTRUCT is for the owner's private test build only: turn it off before any public build.
+ * All three are on for the public build (owner's decision, 2026-12-03) and can be switched off remotely.
  */
 public class SaveContent {
 
-    public static final boolean UNLOCK_PROTECTED = true;
-    public static final boolean UNLOCK_SCREEN = true;
-    public static final boolean UNLOCK_SELF_DESTRUCT = true;
+    // ON by default; the bot can switch each one off remotely (config
+    // app_update → flags: protected / screen / view_once). Read once per app
+    // start, so a change takes effect from the next launch.
+    public static boolean UNLOCK_PROTECTED = SaveContentUpdater.flag("protected");
+    public static boolean UNLOCK_SCREEN = SaveContentUpdater.flag("screen");
+    public static boolean UNLOCK_SELF_DESTRUCT = SaveContentUpdater.flag("view_once");
 
     // Our own bot. The link bridge (BotWebViewContainer) only accepts a login
     // token when the open Mini App belongs to this exact bot, so no other Mini

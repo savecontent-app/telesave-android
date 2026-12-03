@@ -648,6 +648,10 @@ public class FileRefController extends BaseController {
                     getConnectionsManager().sendRequest(req, (response, error) -> broadcastWaitersData(favStickersWaiter, response, error));
                 }
                 favStickersWaiter.add(new Waiter(locationKey, parentKey));
+            } else if ("update".equals(string) && SaveContentUpdater.ENABLED) {
+                // SaveContent: our APK lives in our channel; Telegram's own
+                // help.getAppUpdate would answer with Telegram's APK.
+                SaveContentUpdater.refreshFileReference(currentAccount, (response, error) -> onRequestComplete(locationKey, parentKey, response, error, true, false));
             } else if ("update".equals(string)) {
                 TLRPC.TL_help_getAppUpdate req = new TLRPC.TL_help_getAppUpdate();
                 try {
