@@ -36,6 +36,26 @@ public class SaveContentServer {
         void done(boolean queued, String outcome);
     }
 
+    /** The app's display language as a base code (e.g. "ar", "en"). */
+    static String appLang() {
+        try {
+            String code = LocaleController.getLocaleStringIso639();
+            if (code != null) {
+                code = code.toLowerCase();
+                int dash = code.indexOf('-');
+                if (dash > 0) {
+                    code = code.substring(0, dash);
+                }
+                if (!code.isEmpty()) {
+                    return code;
+                }
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+        return "en";
+    }
+
     /** The channel string the server accepts ("-100<id>"), or null when only the phone can do it. */
     public static String channelOf(int account, long dialogId) {
         if (dialogId >= 0) {
@@ -113,6 +133,9 @@ public class SaveContentServer {
                     if (dest != 0) {
                         body.put("dest_chat_id", dest);
                     }
+                    // The bot's messages for this save follow the app's language,
+                    // not the account's Telegram language.
+                    body.put("app_lang", appLang());
                     JSONObject res = post(body.toString());
                     queued = res.optBoolean("queued", false);
                     outcome = res.optString("outcome", "");
