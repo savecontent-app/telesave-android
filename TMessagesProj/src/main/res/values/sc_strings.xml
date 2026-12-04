@@ -23,4 +23,24 @@
     <string name="sc_download_fail">⚠️ A protected file failed to download and was skipped</string>
     <string name="sc_photo_saved">✅ Photo saved to the gallery</string>
     <string name="sc_video_saved">✅ Video saved to the gallery</string>
+    <string name="sc_edit_history">Edit history</string>
+    <string name="sc_edit_now">Now</string>
+    <string name="sc_set_row_info">Saving, deleted messages, ghost mode</string>
+    <string name="sc_set_saving">Saving</string>
+    <string name="sc_set_protected">Save protected content</string>
+    <string name="sc_set_screen">Allow screenshots</string>
+    <string name="sc_set_view_once">Keep view-once media</string>
+    <string name="sc_set_saving_info">Save, copy and forward posts from chats that block it, take screenshots everywhere, and keep a copy of view-once photos and videos in your gallery.</string>
+    <string name="sc_set_history">Message history</string>
+    <string name="sc_set_keep_deleted">Keep deleted messages</string>
+    <string name="sc_set_edit_history">Keep edit history</string>
+    <string name="sc_set_history_info">A message someone deletes stays on your phone with 🗑 next to its time. Hold an edited message to see its earlier text. Only messages that reached this phone are kept.</string>
+    <string name="sc_set_ghost">Ghost mode</string>
+    <string name="sc_set_ghost_read">Read without read receipts</string>
+    <string name="sc_set_ghost_typing">Hide “typing…”</string>
+    <string name="sc_set_ghost_online">Hide online status</string>
+    <string name="sc_set_ghost_stories">View stories without being seen</string>
+    <string name="sc_set_ghost_info">Others will not see that you read, type, are online or viewed their story. Your other devices still show those chats as unread, and Telegram may show you online for a moment when you send a message.</string>
+    <string name="sc_set_open_bot">Open the TeleSave bot</string>
+    <string name="sc_set_blocked">This feature is turned off for now.</string>
 </resources>

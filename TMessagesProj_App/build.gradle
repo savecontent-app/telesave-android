@@ -43,7 +43,10 @@ android {
 
     androidResources {
         noCompress += "pack"
-        localeFilters += ["zz"]
+        // Telegram keeps no translated resources ("zz"): its texts come from
+        // language packs. TeleSave's own texts (sc_strings.xml) are Android
+        // resources, so their languages must be kept or every user sees English.
+        localeFilters += ["zz", "ar", "de", "es", "fa", "fr", "hi", "in", "it", "iw", "ja", "kk", "ko", "ms", "nl", "pl", "pt", "ru", "th", "tr", "uk", "uz", "vi", "zh"]
     }
 
     // SaveContent: every build is signed with our own key, read from

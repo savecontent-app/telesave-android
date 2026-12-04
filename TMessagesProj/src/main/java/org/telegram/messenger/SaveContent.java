@@ -28,9 +28,11 @@ public class SaveContent {
     // ON by default; the bot can switch each one off remotely (config
     // app_update → flags: protected / screen / view_once). Read once per app
     // start, so a change takes effect from the next launch.
-    public static boolean UNLOCK_PROTECTED = SaveContentUpdater.flag("protected");
-    public static boolean UNLOCK_SCREEN = SaveContentUpdater.flag("screen");
-    public static boolean UNLOCK_SELF_DESTRUCT = SaveContentUpdater.flag("view_once");
+    // The user's switch (Settings → TeleSave) AND the bot's remote flag;
+    // SaveContentSettings.apply() refreshes them when the user changes one.
+    public static boolean UNLOCK_PROTECTED = SaveContentSettings.on(SaveContentSettings.SAVE_PROTECTED);
+    public static boolean UNLOCK_SCREEN = SaveContentSettings.on(SaveContentSettings.SCREENSHOTS);
+    public static boolean UNLOCK_SELF_DESTRUCT = SaveContentSettings.on(SaveContentSettings.VIEW_ONCE);
 
     // Our own bot. The link bridge (BotWebViewContainer) only accepts a login
     // token when the open Mini App belongs to this exact bot, so no other Mini
@@ -97,7 +99,7 @@ public class SaveContent {
     // locale.
     public static String str(int res) {
         try {
-            return ApplicationLoader.applicationContext.getString(res);
+            return localized().getString(res);
         } catch (Throwable e) {
             return "";
         }
@@ -105,10 +107,34 @@ public class SaveContent {
 
     public static String str(int res, Object... args) {
         try {
-            return ApplicationLoader.applicationContext.getString(res, args);
+            return localized().getString(res, args);
         } catch (Throwable e) {
             return "";
         }
+    }
+
+    private static Context localizedCtx;
+    private static java.util.Locale localizedFor;
+
+    // The app context on the language chosen in the app (LocaleController),
+    // which can differ from the phone's: our texts then match Telegram's.
+    private static synchronized Context localized() {
+        Context app = ApplicationLoader.applicationContext;
+        java.util.Locale l = null;
+        try {
+            l = LocaleController.getInstance().getCurrentLocale();
+        } catch (Throwable ignore) {
+        }
+        if (l == null) {
+            return app;
+        }
+        if (localizedCtx == null || !l.equals(localizedFor)) {
+            android.content.res.Configuration c = new android.content.res.Configuration(app.getResources().getConfiguration());
+            c.setLocale(l);
+            localizedCtx = app.createConfigurationContext(c);
+            localizedFor = l;
+        }
+        return localizedCtx;
     }
 
     // The name shown instead of "Telegram" on our own screens (the intro).

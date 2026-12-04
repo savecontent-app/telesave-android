@@ -2527,7 +2527,11 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                     }
                 }
                 if (!selectedDialogs.isEmpty()) {
-                    onSend(selectedDialogs, sendingMessageObjects.size(), selectedDialogs.size() == 1 ? selectedDialogTopics.get(selectedDialogs.valueAt(0)) : null, !hadPaid);
+                    // TeleSave: protected posts go through our own forwarder, which
+                    // shows its own progress; Telegram's "forwarded" toast would
+                    // appear before anything was sent.
+                    boolean scTaken = org.telegram.messenger.SaveContentForwarder.allTaken(currentAccount, sendingMessageObjects);
+                    onSend(selectedDialogs, sendingMessageObjects.size(), selectedDialogs.size() == 1 ? selectedDialogTopics.get(selectedDialogs.valueAt(0)) : null, !hadPaid && !scTaken);
                 }
             } else {
                 int num;

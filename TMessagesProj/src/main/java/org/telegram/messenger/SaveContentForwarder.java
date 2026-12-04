@@ -86,6 +86,19 @@ public class SaveContentForwarder implements NotificationCenter.NotificationCent
         return rest;
     }
 
+    /** True when every one of these goes through this forwarder (all protected). */
+    public static boolean allTaken(int account, ArrayList<MessageObject> messages) {
+        if (!SaveContent.UNLOCK_PROTECTED || messages == null || messages.isEmpty()) {
+            return false;
+        }
+        for (MessageObject m : messages) {
+            if (!SaveContent.isReallyProtected(account, m)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static long sizeOf(MessageObject m) {
         TLRPC.Document d = m.getDocument();
         if (d != null) {

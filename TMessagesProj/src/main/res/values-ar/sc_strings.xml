@@ -23,4 +23,24 @@
     <string name="sc_download_fail">⚠️ تعذّر تنزيل ملف محمي فتم تخطيه</string>
     <string name="sc_photo_saved">✅ حُفظت الصورة في المعرض</string>
     <string name="sc_video_saved">✅ حُفظ الفيديو في المعرض</string>
+    <string name="sc_edit_history">سجل التعديلات</string>
+    <string name="sc_edit_now">الحالي</string>
+    <string name="sc_set_row_info">الحفظ، الرسائل المحذوفة، وضع الشبح</string>
+    <string name="sc_set_saving">الحفظ</string>
+    <string name="sc_set_protected">حفظ المحتوى المحمي</string>
+    <string name="sc_set_screen">السماح بلقطات الشاشة</string>
+    <string name="sc_set_view_once">الاحتفاظ بالوسائط المؤقتة</string>
+    <string name="sc_set_saving_info">حفظ ونسخ وتحويل المنشورات من المحادثات التي تمنع ذلك، وأخذ لقطات الشاشة في كل مكان، والاحتفاظ بنسخة من الصور والفيديوهات المؤقتة في المعرض.</string>
+    <string name="sc_set_history">سجل الرسائل</string>
+    <string name="sc_set_keep_deleted">الاحتفاظ بالرسائل المحذوفة</string>
+    <string name="sc_set_edit_history">الاحتفاظ بسجل التعديلات</string>
+    <string name="sc_set_history_info">الرسالة التي يحذفها أحدهم تبقى على هاتفك مع 🗑 بجانب وقتها. اضغط مطولًا على رسالة معدّلة لترى نصها السابق. تُحفظ فقط الرسائل التي وصلت إلى هذا الهاتف.</string>
+    <string name="sc_set_ghost">وضع الشبح</string>
+    <string name="sc_set_ghost_read">القراءة دون إظهار علامة القراءة</string>
+    <string name="sc_set_ghost_typing">إخفاء «يكتب…»</string>
+    <string name="sc_set_ghost_online">إخفاء حالة «متصل»</string>
+    <string name="sc_set_ghost_stories">مشاهدة القصص دون أن يظهر اسمك</string>
+    <string name="sc_set_ghost_info">لن يرى الآخرون أنك قرأت أو تكتب أو أنك متصل أو أنك شاهدت قصتهم. أجهزتك الأخرى تبقى تُظهر هذه المحادثات غير مقروءة، وقد يُظهرك تيليجرام متصلًا للحظة عند إرسال رسالة.</string>
+    <string name="sc_set_open_bot">فتح بوت TeleSave</string>
+    <string name="sc_set_blocked">هذه الميزة متوقفة حاليًا.</string>
 </resources>

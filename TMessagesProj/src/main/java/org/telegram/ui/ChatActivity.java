@@ -188,6 +188,8 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.RichMessageLayout;
 import org.telegram.messenger.RichQuote;
 import org.telegram.messenger.SecretChatHelper;
+import org.telegram.messenger.SaveContent;
+import org.telegram.messenger.SaveContentHistory;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.SvgHelper;
@@ -1301,6 +1303,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_SEND_MONEY = 117;
     public final static int OPTION_STOP_LIVE_LOCATION = 118;
     public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;
+    public final static int OPTION_SC_EDIT_HISTORY = 1001; // TeleSave: the texts a message had before its edits
 
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             NotificationCenter.messagesRead,
@@ -1309,6 +1312,7 @@ public class ChatActivity extends BaseFragment implements
             NotificationCenter.commentsRead,
             NotificationCenter.messagesReadEncrypted,
             NotificationCenter.messagesReadContent,
+            NotificationCenter.scHistoryChanged,
             NotificationCenter.didLoadPinnedMessages,
             NotificationCenter.newDraftReceived,
             NotificationCenter.updateMentionsCount,
@@ -2919,6 +2923,7 @@ public class ChatActivity extends BaseFragment implements
                 .add(NotificationCenter.botKeyboardDidLoad)
                 .add(NotificationCenter.removeAllMessagesFromDialog)
                 .add(NotificationCenter.messagesReadContent)
+                .add(NotificationCenter.scHistoryChanged)
                 .add(NotificationCenter.chatSearchResultsAvailable)
                 .add(NotificationCenter.chatSearchResultsLoading)
                 .add(NotificationCenter.didUpdateMessagesViews)
@@ -24887,6 +24892,9 @@ public class ChatActivity extends BaseFragment implements
                     }
                 }
             }
+        } else if (id == NotificationCenter.scHistoryChanged) {
+            // TeleSave: re-lay the visible bubbles so a kept-deleted one shows 🗑
+            updateVisibleRows(m -> m != null && SaveContentHistory.isDeleted(currentAccount, m));
         } else if (id == NotificationCenter.messagesReadContent) {
             long did = (Long) args[0];
             if (did != dialog_id && (ChatObject.isChannel(currentChat) || did != 0)) {
@@ -34978,6 +34986,10 @@ public class ChatActivity extends BaseFragment implements
                 DialogsActivity fragment = new DialogsActivity(args);
                 fragment.setDelegate(this);
                 presentFragment(fragment);
+                break;
+            }
+            case OPTION_SC_EDIT_HISTORY: {
+                SaveContentHistory.showEdits(getParentActivity(), currentAccount, selectedObject);
                 break;
             }
             case OPTION_COPY: {
@@ -47803,6 +47815,16 @@ public class ChatActivity extends BaseFragment implements
             items.add(sendMoneyIndex, getString(R.string.WalletSendMoney));
             options.add(sendMoneyIndex, OPTION_SEND_MONEY);
             icons.add(sendMoneyIndex, R.drawable.ic_gram);
+        }
+
+        if (SaveContentHistory.hasEdits(currentAccount, selectedObject)) {
+            int at = options.indexOf(OPTION_DELETE);
+            if (at < 0) {
+                at = options.size();
+            }
+            items.add(at, SaveContent.str(R.string.sc_edit_history));
+            options.add(at, OPTION_SC_EDIT_HISTORY);
+            icons.add(at, R.drawable.msg_edit);
         }
 
         if (showWelcomeMessageRevertOption(primaryMessage)) {

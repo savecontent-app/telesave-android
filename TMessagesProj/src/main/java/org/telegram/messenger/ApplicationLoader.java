@@ -303,6 +303,7 @@ public class ApplicationLoader extends Application {
         }
 
         SaveContentCrash.install();
+        SaveContentHistory.init();
 
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();

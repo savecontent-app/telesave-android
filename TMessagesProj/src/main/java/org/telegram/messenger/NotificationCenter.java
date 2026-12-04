@@ -101,6 +101,7 @@ public class NotificationCenter {
     public static final int featuredEmojiDidLoad = totalEvents++;
     public static final int groupStickersDidLoad = totalEvents++;
     public static final int messagesReadContent = totalEvents++;
+    public static final int scHistoryChanged = totalEvents++; // TeleSave: a message was kept as deleted or got edit history
     public static final int botInfoDidLoad = totalEvents++;
     public static final int userInfoDidLoad = totalEvents++;
     public static final int pinnedInfoDidLoad = totalEvents++;
