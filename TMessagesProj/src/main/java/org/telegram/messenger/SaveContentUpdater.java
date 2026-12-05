@@ -25,6 +25,7 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Iterator;
+import java.util.Locale;
 
 /**
  * Our own app updates and remote switches.
@@ -104,6 +105,42 @@ public class SaveContentUpdater {
         }
     }
 
+    /**
+     * Deletes update APKs that are already installed. The update downloads into
+     * the cache and nothing removes it after the install: 155 MB left behind on
+     * the phone (measured 2026-12-05). Only a file that is this app (same
+     * package) at the installed version or older goes; a newer one that is
+     * downloaded but not installed yet stays, so "Update now" still works.
+     * Runs off the UI thread at every update check.
+     */
+    static void removeInstalledApks() {
+        try {
+            File dir = FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE);
+            File[] files = dir == null ? null : dir.listFiles((d, n) -> n.toLowerCase(Locale.US).endsWith(".apk"));
+            if (files == null || files.length == 0) {
+                return;
+            }
+            Context c = ApplicationLoader.applicationContext;
+            String pkg = c.getPackageName();
+            int current = currentCode();
+            if (current <= 0) {
+                return;
+            }
+            for (File f : files) {
+                PackageInfo p = c.getPackageManager().getPackageArchiveInfo(f.getAbsolutePath(), 0);
+                if (p == null || !pkg.equals(p.packageName) || p.versionCode > current) {
+                    continue;
+                }
+                long size = f.length();
+                if (f.delete()) {
+                    FileLog.d("SaveContent update: removed installed APK " + f.getName() + " (" + p.versionCode + ", " + size + " bytes)");
+                }
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+    }
+
     /** What the APK download should name as its parent. */
     public static Object parent() {
         MessageObject m = parentMessage;
@@ -145,6 +182,7 @@ public class SaveContentUpdater {
         lastCheck = now;
         Utilities.globalQueue.postRunnable(() -> {
             SaveContentCrash.sendPending();
+            removeInstalledApks();
             JSONObject res = null;
             try {
                 res = new JSONObject(get(URL_UPDATE));
