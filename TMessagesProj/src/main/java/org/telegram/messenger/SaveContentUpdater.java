@@ -1,8 +1,13 @@
 package org.telegram.messenger;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.os.Build;
+import android.os.Environment;
+import android.os.StatFs;
+import android.os.storage.StorageManager;
 import android.os.SystemClock;
 import android.text.TextUtils;
 
@@ -11,8 +16,11 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.Theme;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -49,6 +57,51 @@ public class SaveContentUpdater {
 
     private static SharedPreferences prefs() {
         return ApplicationLoader.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
+    /**
+     * Before an APK goes to Android's installer: when the phone has too little
+     * free storage, say so plainly and stop. Android itself only shows "There
+     * was a problem parsing the package", which reads like a broken file
+     * (measured 2026-12-05: 253 MB free, a 155 MB update refused with "Not
+     * enough space on existing volume").
+     *
+     * The installer needs room for its own copy of the APK plus what it unpacks,
+     * on top of the storage Android keeps in reserve; getAllocatableBytes already
+     * leaves that reserve out. Twice the APK is a safe estimate. Any error here
+     * lets the install go ahead, as it did before this check.
+     *
+     * @return true when the install was stopped and the message shown
+     */
+    public static boolean blockedBySpace(Activity activity, File apk, Theme.ResourcesProvider resourcesProvider) {
+        if (activity == null || apk == null) {
+            return false;
+        }
+        try {
+            long need = apk.length() * 2;
+            long free;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                StorageManager sm = (StorageManager) activity.getSystemService(Context.STORAGE_SERVICE);
+                free = sm.getAllocatableBytes(StorageManager.UUID_DEFAULT);
+            } else {
+                free = new StatFs(Environment.getDataDirectory().getPath()).getAvailableBytes();
+            }
+            if (need <= 0 || free >= need) {
+                return false;
+            }
+            long mb = 1024L * 1024L;
+            long missing = Math.max(100 * mb, ((need - free) + 50 * mb - 1) / (50 * mb) * (50 * mb));
+            FileLog.d("SaveContent update: not enough storage, free " + free + ", need " + need);
+            new AlertDialog.Builder(activity, resourcesProvider)
+                    .setTitle(SaveContent.str(R.string.sc_update_no_space_title))
+                    .setMessage(SaveContent.str(R.string.sc_update_no_space, AndroidUtilities.formatFileSize(missing)))
+                    .setPositiveButton(LocaleController.getString(R.string.OK), null)
+                    .show();
+            return true;
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return false;
+        }
     }
 
     /** What the APK download should name as its parent. */

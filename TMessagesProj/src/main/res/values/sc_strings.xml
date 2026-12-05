@@ -43,4 +43,6 @@
     <string name="sc_set_ghost_info">Others will not see that you read, type, are online or viewed their story. Your other devices still show those chats as unread, and Telegram may show you online for a moment when you send a message.</string>
     <string name="sc_set_open_bot">Open the TeleSave bot</string>
     <string name="sc_set_blocked">This feature is turned off for now.</string>
+    <string name="sc_update_no_space_title">Not enough storage</string>
+    <string name="sc_update_no_space">Your phone\'s storage is full, so the update can\'t be installed. Free up about %1$s, then tap Update again.</string>
 </resources>

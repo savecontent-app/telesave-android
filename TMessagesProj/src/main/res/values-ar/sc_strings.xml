@@ -43,4 +43,6 @@
     <string name="sc_set_ghost_info">لن يرى الآخرون أنك قرأت أو تكتب أو أنك متصل أو أنك شاهدت قصتهم. أجهزتك الأخرى تبقى تُظهر هذه المحادثات غير مقروءة، وقد يُظهرك تيليجرام متصلًا للحظة عند إرسال رسالة.</string>
     <string name="sc_set_open_bot">فتح بوت TeleSave</string>
     <string name="sc_set_blocked">هذه الميزة متوقفة حاليًا.</string>
+    <string name="sc_update_no_space_title">المساحة غير كافية</string>
+    <string name="sc_update_no_space">ذاكرة جهازك ممتلئة، لذلك لا يمكن تثبيت التحديث. حرّر حوالي %1$s ثم اضغط «تحديث» مرة أخرى.</string>
 </resources>
