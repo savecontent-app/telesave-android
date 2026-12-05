@@ -45,4 +45,15 @@
     <string name="sc_set_blocked">هذه الميزة متوقفة حاليًا.</string>
     <string name="sc_update_no_space_title">المساحة غير كافية</string>
     <string name="sc_update_no_space">ذاكرة جهازك ممتلئة، لذلك لا يمكن تثبيت التحديث. حرّر حوالي %1$s ثم اضغط «تحديث» مرة أخرى.</string>
+    <string name="sc_set_account">حسابك</string>
+    <string name="sc_connect_row">ربط TeleSave بحسابي</string>
+    <string name="sc_connect_on">مربوط</string>
+    <string name="sc_connect_off">غير مربوط</string>
+    <string name="sc_connect_info">مطلوب للحفظ من محادثاتك ولأوامر الحساب. يمكنك فصله في أي وقت.</string>
+    <string name="sc_connect_title">اربط TeleSave بحسابك</string>
+    <string name="sc_connect_text">سيصبح TeleSave البوت المساعد لحسابك (Chat Automation). سيتمكن من قراءة الرسائل في محادثاتك الخاصة والرد عليها وحذفها، حتى يحفظ لك ما تطلبه وينفّذ أوامر الحساب.\n\nلا يستطيع تغيير ملفك الشخصي ولا التصرف بهداياك أو نجومك. يمكنك فصله في أي وقت من الإعدادات ← TeleSave.</string>
+    <string name="sc_connect_replace">%1$s مربوط بحسابك الآن. ربط TeleSave سيحلّ محله.</string>
+    <string name="sc_connect_ok">ربط</string>
+    <string name="sc_connect_later">ليس الآن</string>
+    <string name="sc_connect_done">تم ربط TeleSave بحسابك.</string>
 </resources>

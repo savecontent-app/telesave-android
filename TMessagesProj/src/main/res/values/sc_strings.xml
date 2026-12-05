@@ -45,4 +45,15 @@
     <string name="sc_set_blocked">This feature is turned off for now.</string>
     <string name="sc_update_no_space_title">Not enough storage</string>
     <string name="sc_update_no_space">Your phone\'s storage is full, so the update can\'t be installed. Free up about %1$s, then tap Update again.</string>
+    <string name="sc_set_account">Your account</string>
+    <string name="sc_connect_row">Connect TeleSave to my account</string>
+    <string name="sc_connect_on">Connected</string>
+    <string name="sc_connect_off">Not connected</string>
+    <string name="sc_connect_info">Needed to save from your chats and for account commands. You can disconnect it anytime.</string>
+    <string name="sc_connect_title">Connect TeleSave to your account</string>
+    <string name="sc_connect_text">TeleSave will become your account\'s chatbot (Chat Automation). It will be able to read messages in your private chats, reply to them and delete them, so it can save what you ask for and run account commands.\n\nIt cannot change your profile or touch your gifts or Stars. You can disconnect it anytime from Settings → TeleSave.</string>
+    <string name="sc_connect_replace">%1$s is connected to your account now. Connecting TeleSave will replace it.</string>
+    <string name="sc_connect_ok">Connect</string>
+    <string name="sc_connect_later">Not now</string>
+    <string name="sc_connect_done">TeleSave is connected to your account.</string>
 </resources>

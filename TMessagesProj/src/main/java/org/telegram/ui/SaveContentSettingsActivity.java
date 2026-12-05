@@ -2,10 +2,13 @@ package org.telegram.ui;
 
 import android.view.View;
 
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SaveContent;
 import org.telegram.messenger.SaveContentSettings;
 import org.telegram.messenger.browser.Browser;
+import org.telegram.ui.Business.ChatbotsActivity;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
@@ -14,9 +17,48 @@ import org.telegram.ui.Components.UniversalFragment;
 import java.util.ArrayList;
 
 /** Settings → TeleSave: the app's own switches, in one place. */
-public class SaveContentSettingsActivity extends UniversalFragment {
+public class SaveContentSettingsActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
     private static final int ID_OPEN_BOT = 100;
+    private static final int ID_CONNECT = 101;
+
+    private int connectState = SaveContentConnect.STATE_UNKNOWN;
+
+    @Override
+    public boolean onFragmentCreate() {
+        getNotificationCenter().addObserver(this, NotificationCenter.updatedChatbot);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public void onFragmentDestroy() {
+        getNotificationCenter().removeObserver(this, NotificationCenter.updatedChatbot);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        refreshConnect();
+    }
+
+    @Override
+    public void didReceivedNotification(int id, int account, Object... args) {
+        if (id == NotificationCenter.updatedChatbot) {
+            refreshConnect();
+        }
+    }
+
+    private void refreshConnect() {
+        SaveContentConnect.state(currentAccount, (state, bot, other) -> {
+            if (state != connectState) {
+                connectState = state;
+                if (listView != null && listView.adapter != null) {
+                    listView.adapter.update(true);
+                }
+            }
+        });
+    }
 
     // Row id → the switch it controls (index = id - 1).
     private static final String[] KEYS = {
@@ -55,6 +97,12 @@ public class SaveContentSettingsActivity extends UniversalFragment {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        String status = connectState == SaveContentConnect.STATE_OURS ? SaveContent.str(R.string.sc_connect_on)
+                : connectState == SaveContentConnect.STATE_UNKNOWN ? "" : SaveContent.str(R.string.sc_connect_off);
+        items.add(UItem.asHeader(SaveContent.str(R.string.sc_set_account)));
+        items.add(UItem.asButton(ID_CONNECT, R.drawable.msg_bot, SaveContent.str(R.string.sc_connect_row), status));
+        items.add(UItem.asShadow(SaveContent.str(R.string.sc_connect_info)));
+
         items.add(UItem.asHeader(SaveContent.str(R.string.sc_set_saving)));
         items.add(check(SaveContentSettings.SAVE_PROTECTED, R.string.sc_set_protected));
         items.add(check(SaveContentSettings.SCREENSHOTS, R.string.sc_set_screen));
@@ -79,6 +127,18 @@ public class SaveContentSettingsActivity extends UniversalFragment {
 
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
+        if (item.id == ID_CONNECT) {
+            SaveContentConnect.state(currentAccount, (state, bot, other) -> {
+                if (state == SaveContentConnect.STATE_OURS) {
+                    presentFragment(new ChatbotsActivity()); // Telegram's own screen: see, change or disconnect
+                } else if ((state == SaveContentConnect.STATE_NONE || state == SaveContentConnect.STATE_OTHER) && bot != null) {
+                    SaveContentConnect.showOffer(this, currentAccount, bot, other);
+                } else {
+                    BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(R.string.UnknownError)).show();
+                }
+            });
+            return;
+        }
         if (item.id == ID_OPEN_BOT) {
             Browser.openUrl(getParentActivity(), "https://t.me/" + SaveContent.BOT_USERNAME);
             return;

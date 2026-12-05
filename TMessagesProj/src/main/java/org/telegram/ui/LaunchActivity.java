@@ -1426,6 +1426,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     if (fragment != null) {
                         BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.YourVersionIsLatest)).show();
                     }
+                } else {
+                    // No update window now: offer connecting TeleSave (once per account, consent window).
+                    AndroidUtilities.runOnUIThread(() -> SaveContentConnect.maybeAsk(account), 1500);
                 }
                 return;
             }
