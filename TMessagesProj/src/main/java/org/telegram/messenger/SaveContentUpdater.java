@@ -183,6 +183,13 @@ public class SaveContentUpdater {
         Utilities.globalQueue.postRunnable(() -> {
             SaveContentCrash.sendPending();
             removeInstalledApks();
+            org.telegram.messenger.voip.SaveContentCallRelay.refresh(url -> {
+                try {
+                    return get(url);
+                } catch (Throwable e) {
+                    return null;
+                }
+            });
             JSONObject res = null;
             try {
                 res = new JSONObject(get(URL_UPDATE));
