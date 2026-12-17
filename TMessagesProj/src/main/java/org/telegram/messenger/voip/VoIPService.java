@@ -3769,7 +3769,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 			}
 			// init
 			NativeInstance.setOwnAudioLevelMeter(true);
-			tgVoip[CAPTURE_DEVICE_CAMERA] = Instance.makeInstance(privateCall.protocol.library_versions.get(0), config, persistentStateFilePath, endpoints, null, getNetworkType(), encryptionKey, remoteSink[CAPTURE_DEVICE_CAMERA], captureDevice[CAPTURE_DEVICE_CAMERA], (uids, levels, voice) -> {
+			// SaveContent: our relay as one more path (new call engine only)
+			final Instance.Endpoint[] scEndpoints = newAvailable ? SaveContentCallRelay.extend(endpoints) : endpoints;
+			tgVoip[CAPTURE_DEVICE_CAMERA] = Instance.makeInstance(privateCall.protocol.library_versions.get(0), config, persistentStateFilePath, scEndpoints, null, getNetworkType(), encryptionKey, remoteSink[CAPTURE_DEVICE_CAMERA], captureDevice[CAPTURE_DEVICE_CAMERA], (uids, levels, voice) -> {
 				if (sharedInstance == null || privateCall == null) {
 					return;
 				}
