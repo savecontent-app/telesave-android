@@ -2,6 +2,11 @@ package org.telegram.messenger;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.widget.Toast;
 
 import org.telegram.messenger.secretmedia.EncryptedFileInputStream;
@@ -156,6 +161,31 @@ public class SaveContent {
             "टेलीग्राम", // टेलीग्राम
             "텔레그램",                          // 텔레그램
     };
+
+    /**
+     * Our name drawn in white, bold, to fill a box of the given size (dp), for
+     * the places where Telegram shows its wordmark picture; tint it like the
+     * picture was tinted (a MULTIPLY color filter).
+     */
+    public static Drawable brandWordmark(Context ctx, float widthDp, float heightDp) {
+        int w = AndroidUtilities.dp(widthDp), h = AndroidUtilities.dp(heightDp);
+        TextPaint p = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(0xffffffff);
+        p.setTypeface(AndroidUtilities.bold());
+        p.setTextSize(h * 0.92f);
+        float tw = p.measureText(BRAND);
+        if (tw > w) {
+            p.setTextSize(p.getTextSize() * w / tw);
+            tw = p.measureText(BRAND);
+        }
+        Paint.FontMetrics fm = p.getFontMetrics();
+        Bitmap b = Bitmap.createBitmap(Math.max(1, (int) Math.ceil(tw)), h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(b);
+        c.drawText(BRAND, 0, (h - fm.ascent - fm.descent) / 2f, p);
+        BitmapDrawable d = new BitmapDrawable(ctx.getResources(), b);
+        d.setBounds(0, 0, b.getWidth(), b.getHeight());
+        return d;
+    }
 
     /** The text with Telegram's name replaced by ours. */
     public static String brand(String text) {
