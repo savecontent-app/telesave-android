@@ -223,7 +223,15 @@ public class SaveContentUpdater {
                 return;
             }
             String channel = latest.optString("channel");
-            int msgId = latest.optInt("msg_id");
+            int pickedId = latest.optInt("msg_id");
+            // one file per processor type: take the one matching this app's own native code
+            // (a 32-bit build on a 64-bit phone runs as a 32-bit process and stays 32-bit)
+            JSONObject abis = latest.optJSONObject("abis");
+            String myAbi = android.os.Process.is64Bit() ? "arm64-v8a" : "armeabi-v7a";
+            if (abis != null && abis.optInt(myAbi) > 0) {
+                pickedId = abis.optInt(myAbi);
+            }
+            final int msgId = pickedId;
             prefs().edit().putString("channel", channel).putInt("msg_id", msgId).apply();
             fetchPost(account, channel, msgId, (response, error) -> {
                 TLRPC.Message msg = apkMessage(response);

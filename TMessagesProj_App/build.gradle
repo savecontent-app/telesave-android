@@ -155,8 +155,13 @@ android {
         }
         afat {
             ndk {
-                // SaveContent: phones only (x86 / x86_64 are emulators and a few Chromebooks: ~53 MB)
-                abiFilters "armeabi-v7a", "arm64-v8a"
+                // SaveContent: phones only (x86 / x86_64 are emulators and a few Chromebooks: ~53 MB).
+                // -Psc_abi=arm64-v8a (or armeabi-v7a) builds one file per processor type (73 MB).
+                if (project.hasProperty('sc_abi')) {
+                    abiFilters project.property('sc_abi')
+                } else {
+                    abiFilters "armeabi-v7a", "arm64-v8a"
+                }
             }
             sourceSets.debug {
                 manifest.srcFile '../TMessagesProj/config/debug/AndroidManifest_SDK23.xml'
