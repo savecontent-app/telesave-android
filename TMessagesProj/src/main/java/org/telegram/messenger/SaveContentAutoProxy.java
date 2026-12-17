@@ -4,7 +4,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
 
+import org.json.JSONObject;
 import org.telegram.messenger.voip.SaveContentCallProbe;
+import org.telegram.messenger.voip.SaveContentCallRelay;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.utils.proxy.ProxySettings;
 
@@ -30,9 +32,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * is never written into Telegram's proxy list or proxy settings: it is handed
  * to the connection directly, so it does not show in the proxy screen, cannot
  * be shared from it, and has no t.me/proxy link. The proxy screen shows only a
- * "TeleSave proxy" on/off switch (userEnabled). The proxy comes from the prefs
- * file "sc_auto_proxy" (host, port, secret); nothing happens without it.
- * TEST BUILD: loaded by hand; later from the bot.
+ * "TeleSave proxy" on/off switch (userEnabled). The proxy comes from the bot
+ * (GET /api/app/proxy, panel switch app_proxy) and is kept in the prefs file
+ * "sc_auto_proxy" (host, port, secret); nothing happens without it. It is
+ * asked for on the hourly check (SaveContentUpdater, which runs before any
+ * login too) and at once when the app is stuck connecting and has none yet,
+ * so a new user in a blocked country gets it on the first screen. "off" from
+ * the bot forgets it and switches ours off.
  */
 public class SaveContentAutoProxy {
 
@@ -42,6 +48,8 @@ public class SaveContentAutoProxy {
     private static final long RECHECK_MS = 30L * 60 * 1000;
     private static final long REACHABLE_QUIET_MS = 2L * 60 * 1000;
     private static final int PROBE_TIMEOUT_MS = 3000;
+    private static final long FETCH_GAP_MS = 60L * 1000;
+    static final String URL_PROXY = "https://telesave.sbs/api/app/proxy";
 
     // Telegram's data centres (IPv4), port 443.
     private static final String[] DCS = {
@@ -55,6 +63,8 @@ public class SaveContentAutoProxy {
     private static String activeNet;
     private static boolean applied;
     private static final AtomicBoolean probing = new AtomicBoolean();
+    private static final AtomicBoolean fetching = new AtomicBoolean();
+    private static long lastFetch;
 
     private static SharedPreferences prefs() {
         return ApplicationLoader.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -163,6 +173,7 @@ public class SaveContentAutoProxy {
 
     private static void check() {
         if (!configured()) {
+            fetchIfStuck();
             return;
         }
         boolean mine = prefs().getBoolean("mine", false);
@@ -216,6 +227,92 @@ public class SaveContentAutoProxy {
                 switchOn(net);
             }
         });
+    }
+
+    /**
+     * No proxy yet and the app cannot reach Telegram: ask the bot now instead
+     * of waiting for the hourly check (a new user on a blocked network).
+     */
+    private static void fetchIfStuck() {
+        String net = SaveContentCallProbe.networkKey();
+        if (SharedConfig.isProxyEnabled() || !userEnabled() || net.startsWith("vpn") || net.equals("none")) {
+            connectingSince = 0;
+            return;
+        }
+        int state = ConnectionsManager.getInstance(UserConfig.selectedAccount).getConnectionState();
+        if (state != ConnectionsManager.ConnectionStateConnecting) {
+            connectingSince = 0;
+            return;
+        }
+        long now = SystemClock.elapsedRealtime();
+        if (connectingSince == 0) {
+            connectingSince = now;
+            return;
+        }
+        if (now - connectingSince < STUCK_MS || (lastFetch != 0 && now - lastFetch < FETCH_GAP_MS)) {
+            return;
+        }
+        lastFetch = now;
+        Utilities.globalQueue.postRunnable(() -> refresh(url -> {
+            try {
+                return SaveContentUpdater.get(url);
+            } catch (Throwable e) {
+                return null;
+            }
+        }));
+    }
+
+    /** Background thread only: asks the bot for the proxy (hourly check, or stuck without one). */
+    public static void refresh(SaveContentCallRelay.Getter get) {
+        if (!fetching.compareAndSet(false, true)) {
+            return;
+        }
+        try {
+            lastFetch = SystemClock.elapsedRealtime();
+            String body = get.get(URL_PROXY);
+            if (body == null) {
+                return; // no answer: keep what we have
+            }
+            JSONObject res = new JSONObject(body);
+            if (!res.optBoolean("ok")) {
+                if (res.optBoolean("off") && configured()) {
+                    AndroidUtilities.runOnUIThread(() -> {
+                        if (prefs().getBoolean("mine", false)) {
+                            switchOff("switched off by the bot");
+                        }
+                        prefs().edit().remove("host").remove("port").remove("secret").apply();
+                        FileLog.d("SaveContent auto proxy: forgotten (off at the bot)");
+                    });
+                }
+                return;
+            }
+            String host = res.optString("host");
+            int port = res.optInt("port");
+            String secret = res.optString("secret");
+            if (host.isEmpty() || port <= 0 || port > 65535 || secret.length() < 32) {
+                return;
+            }
+            AndroidUtilities.runOnUIThread(() -> {
+                SharedPreferences p = prefs();
+                boolean changed = !host.equals(p.getString("host", "")) || port != p.getInt("port", 0)
+                        || !secret.equals(p.getString("secret", ""));
+                if (!changed) {
+                    return;
+                }
+                boolean had = configured();
+                p.edit().putString("host", host).putInt("port", port).putString("secret", secret)
+                        .putBoolean("cleaned", true).apply();
+                FileLog.d("SaveContent auto proxy: " + (had ? "updated" : "received") + " from the bot");
+                if (p.getBoolean("mine", false) && !SharedConfig.isProxyEnabled()) {
+                    ConnectionsManager.setProxySettings(true, ourSettings()); // new address or secret
+                }
+                // connectingSince is kept: a stuck app probes on the next tick and switches on at once
+            });
+        } catch (Throwable e) {
+            FileLog.e(e);
+        } finally {
+            fetching.set(false);
+        }
     }
 
     private interface Result {

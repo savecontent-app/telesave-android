@@ -190,6 +190,13 @@ public class SaveContentUpdater {
                     return null;
                 }
             });
+            SaveContentAutoProxy.refresh(url -> {
+                try {
+                    return get(url);
+                } catch (Throwable e) {
+                    return null;
+                }
+            });
             if (org.telegram.messenger.voip.SaveContentCallRelay.autoMode()) {
                 org.telegram.messenger.voip.SaveContentCallProbe.kick();
             }
