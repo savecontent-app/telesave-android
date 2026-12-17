@@ -56,4 +56,6 @@
     <string name="sc_connect_ok">ربط</string>
     <string name="sc_connect_later">ليس الآن</string>
     <string name="sc_connect_done">تم ربط TeleSave بحسابك.</string>
+    <string name="sc_proxy_title">بروكسي TeleSave</string>
+    <string name="sc_proxy_info">يتصل بنفسه إذا تيليجرام محجوب بشبكتك، ويطفي إذا مو محجوب. البروكسي اللي تضيفه إنت يبقى أولاً.</string>
 </resources>

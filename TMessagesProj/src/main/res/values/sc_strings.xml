@@ -56,4 +56,6 @@
     <string name="sc_connect_ok">Connect</string>
     <string name="sc_connect_later">Not now</string>
     <string name="sc_connect_done">TeleSave is connected to your account.</string>
+    <string name="sc_proxy_title">TeleSave proxy</string>
+    <string name="sc_proxy_info">Connects by itself when Telegram is blocked on your network, and turns off when it is not. A proxy you add yourself always comes first.</string>
 </resources>

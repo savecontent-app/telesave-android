@@ -26,9 +26,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * switches ours off as soon as Telegram answers directly (our traffic is
  * only spent where it is needed).
  *
- * A proxy the user set up themselves is never touched. The proxy comes from
- * the prefs file "sc_auto_proxy" (host, port, secret); nothing happens
- * without it. TEST BUILD: loaded by hand; later from the bot.
+ * A proxy the user set up themselves is never touched and always wins. Ours
+ * is never written into Telegram's proxy list or proxy settings: it is handed
+ * to the connection directly, so it does not show in the proxy screen, cannot
+ * be shared from it, and has no t.me/proxy link. The proxy screen shows only a
+ * "TeleSave proxy" on/off switch (userEnabled). The proxy comes from the prefs
+ * file "sc_auto_proxy" (host, port, secret); nothing happens without it.
+ * TEST BUILD: loaded by hand; later from the bot.
  */
 public class SaveContentAutoProxy {
 
@@ -49,6 +53,7 @@ public class SaveContentAutoProxy {
     private static long lastProbe;
     private static long lastReachable;
     private static String activeNet;
+    private static boolean applied;
     private static final AtomicBoolean probing = new AtomicBoolean();
 
     private static SharedPreferences prefs() {
@@ -60,9 +65,64 @@ public class SaveContentAutoProxy {
         return !p.getString("host", "").isEmpty() && p.getInt("port", 0) > 0 && !p.getString("secret", "").isEmpty();
     }
 
-    /** True while the proxy in use is the one this class switched on. */
+    /** True while the connection runs through our proxy. */
     public static boolean ours() {
-        return prefs().getBoolean("mine", false) && SharedConfig.isProxyEnabled();
+        return prefs().getBoolean("mine", false) && !SharedConfig.isProxyEnabled();
+    }
+
+    /** True when a TeleSave proxy is configured (the proxy screen then shows its switch). */
+    public static boolean available() {
+        return configured();
+    }
+
+    /** The "TeleSave proxy" switch in the proxy screen (on unless the user turned it off). */
+    public static boolean userEnabled() {
+        return prefs().getBoolean("enabled", true);
+    }
+
+    public static void setUserEnabled(boolean on) {
+        prefs().edit().putBoolean("enabled", on).apply();
+        FileLog.d("SaveContent auto proxy: switch set " + (on ? "on" : "off") + " by the user");
+        if (!on && prefs().getBoolean("mine", false)) {
+            switchOff("switched off by the user");
+        }
+        connectingSince = 0;
+        lastReachable = 0;
+    }
+
+    /**
+     * Earlier test builds stored our proxy in Telegram's own proxy settings:
+     * take it out again so it never shows in the proxy screen.
+     */
+    private static void forgetOldCopy() {
+        try {
+            String host = prefs().getString("host", "");
+            if (host.isEmpty() || prefs().getBoolean("cleaned", false)) {
+                return;
+            }
+            SharedPreferences main = MessagesController.getGlobalMainSettings();
+            if (host.equals(main.getString("proxy_ip", ""))) {
+                SharedPreferences.Editor e = main.edit();
+                e.putBoolean("proxy_enabled", false);
+                e.putString("proxy_ip", "");
+                e.putString("proxy_pass", "");
+                e.putString("proxy_user", "");
+                e.putInt("proxy_port", 1080);
+                e.putString("proxy_secret", "");
+                e.commit();
+                SharedConfig.currentProxy = null;
+            }
+            SharedConfig.loadProxyList();
+            for (int i = SharedConfig.proxyList.size() - 1; i >= 0; i--) {
+                SharedConfig.ProxyInfo info = SharedConfig.proxyList.get(i);
+                if (host.equals(info.settings.getAddress())) {
+                    SharedConfig.deleteProxy(info);
+                }
+            }
+            prefs().edit().putBoolean("cleaned", true).apply();
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
     }
 
     /** LaunchActivity.onResume. */
@@ -72,6 +132,14 @@ public class SaveContentAutoProxy {
         }
         ticking = true;
         connectingSince = 0;
+        forgetOldCopy();
+        if (configured() && userEnabled() && prefs().getBoolean("mine", false) && !SharedConfig.isProxyEnabled() && !applied) {
+            // ours was on when the app closed: put it back at once (re-checked below)
+            applied = true;
+            activeNet = null;
+            ConnectionsManager.setProxySettings(true, ourSettings());
+            FileLog.d("SaveContent auto proxy: restored after start");
+        }
         AndroidUtilities.runOnUIThread(SaveContentAutoProxy::tick, 1500);
     }
 
@@ -98,13 +166,17 @@ public class SaveContentAutoProxy {
             return;
         }
         boolean mine = prefs().getBoolean("mine", false);
-        if (SharedConfig.isProxyEnabled() && !mine) {
-            return; // the user's own proxy
+        if (SharedConfig.isProxyEnabled()) {
+            // the user's own proxy is on: it replaced ours in the connection
+            if (mine) {
+                prefs().edit().putBoolean("mine", false).apply();
+                applied = false;
+                FileLog.d("SaveContent auto proxy: the user's own proxy took over");
+            }
+            return;
         }
-        if (mine && !SharedConfig.isProxyEnabled()) {
-            // the user switched ours off by hand: respect it until the next block is found
-            prefs().edit().putBoolean("mine", false).apply();
-            mine = false;
+        if (!userEnabled()) {
+            return;
         }
         long now = SystemClock.elapsedRealtime();
         String net = SaveContentCallProbe.networkKey();
@@ -201,25 +273,18 @@ public class SaveContentAutoProxy {
             FileLog.d("SaveContent auto proxy: stored proxy is not valid");
             return;
         }
-        SharedConfig.ProxyInfo info = new SharedConfig.ProxyInfo(settings);
-        SharedPreferences.Editor editor = MessagesController.getGlobalMainSettings().edit();
-        info.settings.toSharedPreferences(editor);
-        editor.putBoolean("proxy_enabled", true);
-        editor.commit();
-        SharedConfig.currentProxy = info;
         prefs().edit().putBoolean("mine", true).apply();
-        ConnectionsManager.setProxySettings(true, info.settings);
-        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged);
+        applied = true;
+        ConnectionsManager.setProxySettings(true, settings);
         FileLog.d("SaveContent auto proxy: telegram blocked on " + net + " -> built-in proxy ON");
     }
 
     private static void switchOff(String why) {
-        SharedPreferences.Editor editor = MessagesController.getGlobalMainSettings().edit();
-        editor.putBoolean("proxy_enabled", false);
-        editor.commit();
         prefs().edit().putBoolean("mine", false).apply();
-        ConnectionsManager.setProxySettings(false, SharedConfig.currentProxy != null ? SharedConfig.currentProxy.settings : null);
-        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged);
+        applied = false;
+        if (!SharedConfig.isProxyEnabled()) {
+            ConnectionsManager.setProxySettings(false, null);
+        }
         connectingSince = 0;
         FileLog.d("SaveContent auto proxy: " + why + " -> built-in proxy OFF");
     }
