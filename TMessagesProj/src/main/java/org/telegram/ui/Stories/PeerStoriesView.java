@@ -69,6 +69,7 @@ import androidx.core.math.MathUtils;
 import org.telegram.ui.recyclerview.ChatListItemAnimator;
 
 import org.telegram.messenger.SaveContent;
+import org.telegram.messenger.SaveContentStory;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
@@ -2070,7 +2071,16 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                             createQualityItem(popupLayout);
                         }
 
-                        if (!unsupported && allowShare && !currentStory.isLive) {
+                        if (SaveContent.UNLOCK_PROTECTED && !unsupported && !currentStory.isLive && scCanSaveStory()) {
+                            // SaveContent: any story we can see, also with saving switched off,
+                            // not public, or without Premium.
+                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_gallery, getString(R.string.SaveToGallery), false, resourcesProvider).setOnClickListener(v -> {
+                                saveToGallery();
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                            });
+                        } else if (!unsupported && allowShare && !currentStory.isLive) {
                             if (UserConfig.getInstance(currentAccount).isPremium()) {
                                 ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_gallery, getString(R.string.SaveToGallery), false, resourcesProvider).setOnClickListener(v -> {
                                     saveToGallery();
@@ -3749,9 +3759,33 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
             MediaController.saveFile(f.toString(), getContext(), isVideo ? 1 : 0, null, null, uri -> {
                 BulletinFactory.createSaveToGalleryBulletin(storyContainer, isVideo, resourcesProvider).show();
             });
+        } else if (SaveContent.UNLOCK_PROTECTED && currentStory.storyItem != null) {
+            // SaveContent: a streamed video is not fully on the phone yet - download it, then save.
+            final android.content.Context ctx = getContext();
+            final FrameLayout container = storyContainer;
+            final Theme.ResourcesProvider rp = resourcesProvider;
+            final boolean started = SaveContentStory.fetch(currentAccount, currentStory.storyItem, file -> {
+                MediaController.saveFile(file.toString(), ctx, isVideo ? 1 : 0, null, null, uri -> {
+                    BulletinFactory.createSaveToGalleryBulletin(container, isVideo, rp).show();
+                });
+            }, () -> BulletinFactory.of(container, rp).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError)).show());
+            if (started) {
+                BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(R.raw.ic_download, getString(R.string.Loading)).show();
+            } else {
+                showDownloadAlert();
+            }
         } else {
             showDownloadAlert();
         }
+    }
+
+    // SaveContent: the story itself is real and on screen (not deleted, skipped or still uploading).
+    private boolean scCanSaveStory() {
+        if (currentStory == null || currentStory.storyItem == null) {
+            return false;
+        }
+        TL_stories.StoryItem item = currentStory.storyItem;
+        return !(item instanceof TL_stories.TL_storyItemDeleted) && !(item instanceof TL_stories.TL_storyItemSkipped) && item.media != null;
     }
 
     private void showDownloadAlert() {
