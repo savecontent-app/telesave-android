@@ -236,8 +236,10 @@ public final class Instance {
                 this.username = "reflector";
                 this.password = Util.toHexString(peerTag);
             } else {
-                this.username = null;
-                this.password = null;
+                // SaveContent: keep the credential of a plain TURN relay given over the
+                // non-rtc path (our TCP relay); Telegram's own entries pass null here.
+                this.username = username;
+                this.password = password;
             }
             this.tcp = tcp;
         }
