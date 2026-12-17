@@ -115,6 +115,10 @@ public class PushListenerController {
                 String loc_key = null;
                 String jsonString = null;
                 try {
+                  if (data != null && data.startsWith("{")) {
+                    // SaveContent: already decrypted (SaveContentWebPush)
+                    jsonString = data;
+                  } else {
                     byte[] bytes = Base64.decode(data, Base64.URL_SAFE);
                     NativeByteBuffer buffer = new NativeByteBuffer(bytes.length);
                     buffer.writeBytes(bytes);
@@ -154,6 +158,7 @@ public class PushListenerController {
                     byte[] strBytes = new byte[len];
                     buffer.readBytes(strBytes, true);
                     jsonString = new String(strBytes);
+                  }
                     JSONObject json = new JSONObject(jsonString);
 
                     if (ApplicationLoader.applicationLoaderInstance != null && ApplicationLoader.applicationLoaderInstance.consumePush(currentAccount, json)) {

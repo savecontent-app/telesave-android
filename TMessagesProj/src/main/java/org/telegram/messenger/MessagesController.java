@@ -14384,6 +14384,11 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         registeringForPush = true;
         lastPushRegisterSendTime = SystemClock.elapsedRealtime();
+        if (pushType == PushListenerController.PUSH_TYPE_FIREBASE && SaveContentWebPush.ENABLED) {
+            // SaveContent: Web Push through our server + our Firebase (SaveContentWebPush)
+            SaveContentWebPush.register(currentAccount, regid, () -> registeringForPush = false);
+            return;
+        }
         if (SharedConfig.pushAuthKey == null) {
             SharedConfig.pushAuthKey = new byte[256];
             Utilities.random.nextBytes(SharedConfig.pushAuthKey);

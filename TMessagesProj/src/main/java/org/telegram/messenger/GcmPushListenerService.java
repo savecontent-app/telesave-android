@@ -27,6 +27,9 @@ public class GcmPushListenerService extends FirebaseMessagingService {
             FileLog.d("FCM received data: " + data + " from: " + from);
         }
 
+        if (SaveContentWebPush.onMessage(data, time)) {
+            return; // SaveContent: a Web Push forwarded by our server, decrypted there
+        }
         PushListenerController.processRemoteMessage(PushListenerController.PUSH_TYPE_FIREBASE, data.get("p"), time);
     }
 
