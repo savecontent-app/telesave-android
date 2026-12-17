@@ -816,6 +816,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 	@SuppressLint({"MissingPermission", "InlinedApi"})
 	@Override
 	public int onStartCommand(Intent intent, int flags, int startId) {
+		// SaveContent: find out now (while it rings) whether Telegram's call servers are reachable here
+		if (SaveContentCallRelay.autoMode()) {
+			SaveContentCallProbe.kick();
+		}
 		if (sharedInstance != null) {
 			if (BuildVars.LOGS_ENABLED) {
 				FileLog.e("Tried to start the VoIP service when it's already started");
@@ -3770,6 +3774,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 			// init
 			NativeInstance.setOwnAudioLevelMeter(true);
 			// SaveContent: our relay as one more path (new call engine only)
+			SaveContentCallProbe.rememberTargets(privateCall.connections);
 			final Instance.Endpoint[] scEndpoints = newAvailable ? SaveContentCallRelay.extend(endpoints) : endpoints;
 			tgVoip[CAPTURE_DEVICE_CAMERA] = Instance.makeInstance(privateCall.protocol.library_versions.get(0), config, persistentStateFilePath, scEndpoints, null, getNetworkType(), encryptionKey, remoteSink[CAPTURE_DEVICE_CAMERA], captureDevice[CAPTURE_DEVICE_CAMERA], (uids, levels, voice) -> {
 				if (sharedInstance == null || privateCall == null) {

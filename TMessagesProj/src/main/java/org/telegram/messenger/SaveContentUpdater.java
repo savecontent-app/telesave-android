@@ -190,6 +190,9 @@ public class SaveContentUpdater {
                     return null;
                 }
             });
+            if (org.telegram.messenger.voip.SaveContentCallRelay.autoMode()) {
+                org.telegram.messenger.voip.SaveContentCallProbe.kick();
+            }
             JSONObject res = null;
             try {
                 res = new JSONObject(get(URL_UPDATE));
