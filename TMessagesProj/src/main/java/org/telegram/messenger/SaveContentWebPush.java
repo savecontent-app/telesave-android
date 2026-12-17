@@ -183,6 +183,12 @@ public class SaveContentWebPush {
             byte[] plain = decryptAesgcm(Base64.decode(data.get("p"), Base64.DEFAULT), data.get("ck"), data.get("en"),
                     unb64u(p.getString("priv_" + uid, "")), unb64u(p.getString("pub_" + uid, "")), unb64u(p.getString("auth_" + uid, "")));
             JSONObject json = new JSONObject(new String(plain, StandardCharsets.UTF_8));
+            if (json.has("p")) {
+                // Telegram's usual push body inside (measured 2026-12-17): {"p": <MTProto-encrypted
+                // with the registerDevice secret>} — exactly what its own FCM carries
+                PushListenerController.processRemoteMessage(PushListenerController.PUSH_TYPE_FIREBASE, json.getString("p"), time);
+                return true;
+            }
             if (!json.has("user_id")) {
                 json.put("user_id", String.valueOf(uid));
             }
