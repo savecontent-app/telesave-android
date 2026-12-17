@@ -55,7 +55,7 @@ public class SaveContentCallProbe {
     }
 
     /** A key for the network in use now: "wifi:<handle>", "cell:<handle>", or "none". */
-    static String networkKey() {
+    public static String networkKey() {
         try {
             ConnectivityManager cm = (ConnectivityManager) ApplicationLoader.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE);
             if (cm == null || Build.VERSION.SDK_INT < 23) {
