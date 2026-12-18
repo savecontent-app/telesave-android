@@ -129,6 +129,52 @@ public class SaveContentCallRelay {
         }
     }
 
+    /**
+     * Before each group voice/video chat: hand our relay to the group-call engine where
+     * Telegram's call servers are blocked (the same rule as private calls), else clear it.
+     * The group engine then adds it to its ICE servers (jni/savecontent/sc_group_relay.h).
+     */
+    public static void applyGroup() {
+        String host = "", user = "", pass = "";
+        int port = 0;
+        try {
+            SharedPreferences p = prefs();
+            String h = p.getString("host", "");
+            int pt = p.getInt("port", 0);
+            String u = p.getString("user", "");
+            String pw = p.getString("pass", "");
+            long expires = p.getLong("expires", 0);
+            boolean valid = !h.isEmpty() && pt > 0 && !u.isEmpty() && !pw.isEmpty()
+                    && (expires <= 0 || expires * 1000L > System.currentTimeMillis() + 60_000L);
+            boolean add = false;
+            String why = "off";
+            if (valid) {
+                if ("auto".equals(p.getString("mode", "always"))) {
+                    int r = SaveContentCallProbe.current();
+                    add = r != SaveContentCallProbe.REACHABLE;
+                    why = r == SaveContentCallProbe.BLOCKED ? "blocked" : r == SaveContentCallProbe.REACHABLE ? "reachable" : "unknown";
+                } else {
+                    add = true;
+                    why = "always";
+                }
+            }
+            if (add) {
+                host = h;
+                port = pt;
+                user = u;
+                pass = pw;
+            }
+            FileLog.d("SaveContent call relay: group call " + (add ? "relay added" : "no relay") + ", why=" + why);
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+        try {
+            NativeInstance.scSetGroupRelay(host, port, user, pass);
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+    }
+
     /** True when a relay credential is stored and the mode is auto (the probe matters). */
     public static boolean autoMode() {
         try {

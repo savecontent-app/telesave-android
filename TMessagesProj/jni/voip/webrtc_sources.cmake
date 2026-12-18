@@ -30,9 +30,10 @@ set(TGCALLS_SOURCES
         tgcalls/tgcalls/group/GroupFrameTransformer.cpp
         tgcalls/tgcalls/group/GroupFrameTransformerTest.cpp
         tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
-        tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp
+        savecontent/tgcalls_group/GroupInstanceReferenceImpl.cpp
+        savecontent/sc_group_relay.cpp
         tgcalls/tgcalls/group/GroupJoinPayloadInternal.cpp
-        tgcalls/tgcalls/group/GroupNetworkManager.cpp
+        savecontent/tgcalls_group/GroupNetworkManager.cpp
         tgcalls/tgcalls/group/GroupOpusDred.cpp
         tgcalls/tgcalls/group/ScreencastSendParameters.cpp
         tgcalls/tgcalls/third-party/json11.cpp

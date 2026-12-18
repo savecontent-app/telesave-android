@@ -14,6 +14,7 @@
 #include <tgnet/FileLog.h>
 #include <tgcalls/tgcalls/group/GroupInstanceCustomImpl.h>
 #include <tgcalls/tgcalls/group/GroupInstanceReferenceImpl.h>
+#include "savecontent/sc_group_relay.h"
 #include "GroupBroadcastCoordinator.h"
 #include "broadcast/AndroidBroadcastAudio.h"
 #include "broadcast/AndroidBroadcastVideo.h"
@@ -549,6 +550,22 @@ void initWebRTC(JNIEnv *env) {
 }
 
 extern "C"
+// SaveContent: our TURN relay for the next group call (empty host = none). See savecontent/sc_group_relay.h.
+JNIEXPORT void JNICALL Java_org_telegram_messenger_voip_NativeInstance_scSetGroupRelay(JNIEnv *env, jclass clazz, jstring host, jint port, jstring username, jstring password) {
+    auto str = [env](jstring s) -> std::string {
+        if (s == nullptr) {
+            return std::string();
+        }
+        const char *c = env->GetStringUTFChars(s, nullptr);
+        std::string r = c != nullptr ? std::string(c) : std::string();
+        if (c != nullptr) {
+            env->ReleaseStringUTFChars(s, c);
+        }
+        return r;
+    };
+    savecontent::setGroupRelay(str(host), (int) port, str(username), str(password));
+}
+
 JNIEXPORT jlong JNICALL Java_org_telegram_messenger_voip_NativeInstance_makeGroupNativeInstance(JNIEnv *env, jclass clazz, jobject instanceObj, jstring logFilePath, jboolean highQuality, jlong videoCapturer, jboolean screencast, jboolean noiseSupression, jboolean conference, jint audioDeviceMode, jboolean referenceEngine, jstring opusDnnWeightsPath, jint dredFixedPacketLossPercent, jboolean dredReceiveEnabled) {
     initWebRTC(env);
 
