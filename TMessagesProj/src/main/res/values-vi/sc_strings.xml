@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">Hiện %1$s đang kết nối với tài khoản của bạn. Kết nối TeleSave sẽ thay thế nó.</string>
     <string name="sc_connect_ok">Kết nối</string>
     <string name="sc_connect_later">Để sau</string>
-    <string name="sc_connect_done">TeleSave đã kết nối với tài khoản của bạn.</string>
+    <string name="sc_connect_done">Đã kết nối TeleSave. Bạn có thể ngắt kết nối bất cứ lúc nào trong Cài đặt → TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave đã được kết nối</string>
+    <string name="sc_connect_manage_text">TeleSave là chatbot của tài khoản bạn. Nó có thể đọc, trả lời và xóa tin nhắn trong các cuộc trò chuyện riêng của bạn để lưu những gì bạn yêu cầu và chạy lệnh tài khoản. Nó không thể thay đổi hồ sơ hay đụng đến quà tặng hoặc Sao của bạn.\n\nNgắt kết nối là nó dừng ngay.</string>
+    <string name="sc_connect_unlink">Ngắt kết nối</string>
+    <string name="sc_connect_advanced">Cài đặt chatbot</string>
+    <string name="sc_connect_unlinked">Đã ngắt kết nối TeleSave khỏi tài khoản của bạn.</string>
     <string name="sc_proxy_title">Proxy TeleSave</string>
     <string name="sc_proxy_info">Tự kết nối khi Telegram bị chặn trên mạng của bạn và tự tắt khi không bị chặn. Proxy bạn tự thêm luôn được ưu tiên.</string>
 </resources>

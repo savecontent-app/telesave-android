@@ -22,6 +22,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Business.BusinessChatbotController;
+import org.telegram.ui.Business.ChatbotsActivity;
 import org.telegram.ui.Components.BulletinFactory;
 
 import java.util.ArrayList;
@@ -158,6 +159,52 @@ public class SaveContentConnect {
                 .setNegativeButton(SaveContent.str(R.string.sc_connect_later), null)
                 .create();
         fragment.showDialog(dialog);
+    }
+
+    /**
+     * When TeleSave is linked: what it can do, a red Disconnect, and Telegram's
+     * own chatbot screen for the finer settings (the owner, 2026-12-18: a clear
+     * way out, for safety).
+     */
+    public static void showManage(BaseFragment fragment, int account, TLRPC.User bot) {
+        Activity activity = fragment == null ? null : fragment.getParentActivity();
+        if (activity == null || bot == null) {
+            return;
+        }
+        AlertDialog dialog = new AlertDialog.Builder(activity, fragment.getResourceProvider())
+                .setTitle(SaveContent.str(R.string.sc_connect_manage_title))
+                .setMessage(SaveContent.str(R.string.sc_connect_manage_text))
+                .setPositiveButton(SaveContent.str(R.string.sc_connect_unlink), (d, w) -> disconnect(fragment, account, bot))
+                .setNeutralButton(SaveContent.str(R.string.sc_connect_advanced), (d, w) -> fragment.presentFragment(new ChatbotsActivity()))
+                .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+                .create();
+        fragment.showDialog(dialog);
+        dialog.redPositive();
+    }
+
+    /** Removes TeleSave as the account's chatbot, through the account itself. */
+    public static void disconnect(BaseFragment fragment, int account, TLRPC.User bot) {
+        TL_account.updateConnectedBot req = new TL_account.updateConnectedBot();
+        req.deleted = true;
+        req.bot = MessagesController.getInstance(account).getInputUser(bot);
+        req.recipients = new TL_account.TL_inputBusinessBotRecipients();
+        ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+            BusinessChatbotController.getInstance(account).invalidate(true);
+            if (err != null) {
+                FileLog.d("SaveContent connect: disconnect refused " + err.text);
+                BulletinFactory.showError(err);
+                return;
+            }
+            if (res instanceof TLRPC.Updates) {
+                Utilities.stageQueue.postRunnable(() -> MessagesController.getInstance(account).processUpdates((TLRPC.Updates) res, false));
+            }
+            FileLog.d("SaveContent connect: disconnected");
+            MessagesController.getInstance(account).clearFullUsers();
+            BaseFragment last = LaunchActivity.getSafeLastFragment();
+            BulletinFactory.of(last != null ? last : fragment)
+                    .createSimpleBulletin(R.raw.contact_check, SaveContent.str(R.string.sc_connect_unlinked))
+                    .show();
+        }));
     }
 
     private static void connect(BaseFragment fragment, int account, TLRPC.User bot, TLRPC.User other) {

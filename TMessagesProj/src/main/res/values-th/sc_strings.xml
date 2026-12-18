@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">ตอนนี้ %1$s เชื่อมต่อกับบัญชีของคุณอยู่ การเชื่อมต่อ TeleSave จะแทนที่</string>
     <string name="sc_connect_ok">เชื่อมต่อ</string>
     <string name="sc_connect_later">ไว้ทีหลัง</string>
-    <string name="sc_connect_done">TeleSave เชื่อมต่อกับบัญชีของคุณแล้ว</string>
+    <string name="sc_connect_done">เชื่อมต่อ TeleSave แล้ว คุณยกเลิกได้ทุกเมื่อที่ การตั้งค่า → TeleSave</string>
+    <string name="sc_connect_manage_title">เชื่อมต่อ TeleSave แล้ว</string>
+    <string name="sc_connect_manage_text">TeleSave คือแชทบอทของบัญชีคุณ สามารถอ่าน ตอบกลับ และลบข้อความในแชทส่วนตัวของคุณ เพื่อบันทึกสิ่งที่คุณขอและเรียกใช้คำสั่งของบัญชี ไม่สามารถเปลี่ยนโปรไฟล์หรือแตะต้องของขวัญหรือดาวของคุณได้\n\nยกเลิกการเชื่อมต่อแล้วจะหยุดทันที</string>
+    <string name="sc_connect_unlink">ยกเลิกการเชื่อมต่อ</string>
+    <string name="sc_connect_advanced">การตั้งค่าแชทบอท</string>
+    <string name="sc_connect_unlinked">ยกเลิกการเชื่อมต่อ TeleSave จากบัญชีของคุณแล้ว</string>
     <string name="sc_proxy_title">พร็อกซี TeleSave</string>
     <string name="sc_proxy_info">เชื่อมต่อเองเมื่อ Telegram ถูกบล็อกในเครือข่ายของคุณ และปิดเมื่อไม่ถูกบล็อก พร็อกซีที่คุณเพิ่มเองจะมาก่อนเสมอ</string>
 </resources>

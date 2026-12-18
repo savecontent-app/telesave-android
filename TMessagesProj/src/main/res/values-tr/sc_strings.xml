@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">Şu anda hesabınıza %1$s bağlı. TeleSave\'i bağlamak onun yerini alır.</string>
     <string name="sc_connect_ok">Bağla</string>
     <string name="sc_connect_later">Şimdi değil</string>
-    <string name="sc_connect_done">TeleSave hesabınıza bağlandı.</string>
+    <string name="sc_connect_done">TeleSave bağlandı. Dilediğiniz zaman Ayarlar → TeleSave bölümünden bağlantısını kesebilirsiniz.</string>
+    <string name="sc_connect_manage_title">TeleSave bağlı</string>
+    <string name="sc_connect_manage_text">TeleSave hesabınızın sohbet botudur. İstediğinizi kaydetmek ve hesap komutlarını çalıştırmak için özel sohbetlerinizdeki mesajları okuyabilir, yanıtlayabilir ve silebilir. Profilinizi değiştiremez, hediyelerinize veya Yıldızlarınıza dokunamaz.\n\nBağlantısını kesin, hemen durur.</string>
+    <string name="sc_connect_unlink">Bağlantıyı kes</string>
+    <string name="sc_connect_advanced">Sohbet botu ayarları</string>
+    <string name="sc_connect_unlinked">TeleSave hesabınızdan ayrıldı.</string>
     <string name="sc_proxy_title">TeleSave proxy\'si</string>
     <string name="sc_proxy_info">Telegram ağınızda engellendiğinde kendiliğinden bağlanır, engellenmediğinde kapanır. Kendi eklediğiniz proxy her zaman önce gelir.</string>
 </resources>

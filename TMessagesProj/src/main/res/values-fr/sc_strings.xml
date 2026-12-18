@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">%1$s est connecté à votre compte en ce moment. Connecter TeleSave le remplacera.</string>
     <string name="sc_connect_ok">Connecter</string>
     <string name="sc_connect_later">Pas maintenant</string>
-    <string name="sc_connect_done">TeleSave est connecté à votre compte.</string>
+    <string name="sc_connect_done">TeleSave est connecté. Vous pouvez le déconnecter à tout moment dans Paramètres → TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave est connecté</string>
+    <string name="sc_connect_manage_text">TeleSave est le chatbot de votre compte. Il peut lire, répondre et supprimer les messages de vos discussions privées pour enregistrer ce que vous demandez et exécuter les commandes du compte. Il ne peut ni modifier votre profil ni toucher à vos cadeaux ou Étoiles.\n\nDéconnectez-le et il s\'arrête aussitôt.</string>
+    <string name="sc_connect_unlink">Déconnecter</string>
+    <string name="sc_connect_advanced">Réglages du chatbot</string>
+    <string name="sc_connect_unlinked">TeleSave est déconnecté de votre compte.</string>
     <string name="sc_proxy_title">Proxy TeleSave</string>
     <string name="sc_proxy_info">Se connecte tout seul quand Telegram est bloqué sur votre réseau, et s\'éteint quand il ne l\'est pas. Un proxy que vous ajoutez vous-même passe toujours en premier.</string>
 </resources>

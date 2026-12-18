@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">Қазір аккаунтыңызға %1$s қосылған. TeleSave қосылса, ол ауыстырылады.</string>
     <string name="sc_connect_ok">Қосу</string>
     <string name="sc_connect_later">Қазір емес</string>
-    <string name="sc_connect_done">TeleSave аккаунтыңызға қосылды.</string>
+    <string name="sc_connect_done">TeleSave қосылды. Оны кез келген уақытта Баптаулар → TeleSave бөлімінде ажырата аласыз.</string>
+    <string name="sc_connect_manage_title">TeleSave қосылған</string>
+    <string name="sc_connect_manage_text">TeleSave — аккаунтыңыздың чат-боты. Сіз сұрағанды сақтау және аккаунт командаларын орындау үшін жеке чаттардағы хабарларды оқи алады, жауап бере алады және жоя алады. Профиліңізді өзгерте алмайды, сыйлықтарыңыз бен жұлдыздарыңызға тие алмайды.\n\nАжыратсаңыз, бірден тоқтайды.</string>
+    <string name="sc_connect_unlink">Ажырату</string>
+    <string name="sc_connect_advanced">Чат-бот баптаулары</string>
+    <string name="sc_connect_unlinked">TeleSave аккаунтыңыздан ажыратылды.</string>
     <string name="sc_proxy_title">TeleSave проксиі</string>
     <string name="sc_proxy_info">Желіңізде Telegram бұғатталғанда өзі қосылады, бұғатталмағанда өшеді. Өзіңіз қосқан прокси әрқашан бірінші.</string>
 </resources>

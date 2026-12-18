@@ -130,7 +130,7 @@ public class SaveContentSettingsActivity extends UniversalFragment implements No
         if (item.id == ID_CONNECT) {
             SaveContentConnect.state(currentAccount, (state, bot, other) -> {
                 if (state == SaveContentConnect.STATE_OURS) {
-                    presentFragment(new ChatbotsActivity()); // Telegram's own screen: see, change or disconnect
+                    SaveContentConnect.showManage(this, currentAccount, bot); // disconnect, plainly
                 } else if ((state == SaveContentConnect.STATE_NONE || state == SaveContentConnect.STATE_OTHER) && bot != null) {
                     SaveContentConnect.showOffer(this, currentAccount, bot, other);
                 } else {

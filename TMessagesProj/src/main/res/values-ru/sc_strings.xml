@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">Сейчас к вашему аккаунту подключён %1$s. Подключение TeleSave заменит его.</string>
     <string name="sc_connect_ok">Подключить</string>
     <string name="sc_connect_later">Не сейчас</string>
-    <string name="sc_connect_done">TeleSave подключён к вашему аккаунту.</string>
+    <string name="sc_connect_done">TeleSave подключён. Отключить его можно в любой момент: Настройки → TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave подключён</string>
+    <string name="sc_connect_manage_text">TeleSave — чат-бот вашего аккаунта. Он может читать, отвечать и удалять сообщения в ваших личных чатах, чтобы сохранять то, что вы просите, и выполнять команды аккаунта. Он не может менять ваш профиль и не имеет доступа к подаркам и Звёздам.\n\nОтключите его — и он сразу остановится.</string>
+    <string name="sc_connect_unlink">Отключить</string>
+    <string name="sc_connect_advanced">Настройки чат-бота</string>
+    <string name="sc_connect_unlinked">TeleSave отключён от вашего аккаунта.</string>
     <string name="sc_proxy_title">Прокси TeleSave</string>
     <string name="sc_proxy_info">Подключается сам, когда Telegram заблокирован в вашей сети, и выключается, когда нет. Прокси, который вы добавили сами, всегда в приоритете.</string>
 </resources>

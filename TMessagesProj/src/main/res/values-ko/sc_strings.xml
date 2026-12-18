@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">지금 %1$s이(가) 계정에 연결되어 있습니다. TeleSave를 연결하면 대체됩니다.</string>
     <string name="sc_connect_ok">연결</string>
     <string name="sc_connect_later">나중에</string>
-    <string name="sc_connect_done">TeleSave가 계정에 연결되었습니다.</string>
+    <string name="sc_connect_done">TeleSave가 연결되었습니다. 설정 → TeleSave에서 언제든지 해제할 수 있습니다.</string>
+    <string name="sc_connect_manage_title">TeleSave가 연결되어 있습니다</string>
+    <string name="sc_connect_manage_text">TeleSave는 계정의 챗봇입니다. 요청한 내용을 저장하고 계정 명령을 실행하기 위해 개인 대화의 메시지를 읽고, 답장하고, 삭제할 수 있습니다. 프로필을 변경하거나 선물 또는 스타에 접근할 수 없습니다.\n\n연결을 해제하면 즉시 중지됩니다.</string>
+    <string name="sc_connect_unlink">연결 해제</string>
+    <string name="sc_connect_advanced">챗봇 설정</string>
+    <string name="sc_connect_unlinked">TeleSave 연결이 해제되었습니다.</string>
     <string name="sc_proxy_title">TeleSave 프록시</string>
     <string name="sc_proxy_info">네트워크에서 Telegram이 차단되면 자동으로 연결되고, 차단되지 않으면 꺼집니다. 직접 추가한 프록시가 항상 우선입니다.</string>
 </resources>

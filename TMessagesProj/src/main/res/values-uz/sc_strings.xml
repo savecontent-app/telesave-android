@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">Hozir hisobingizga %1$s ulangan. TeleSave ulansa, uning o‘rnini egallaydi.</string>
     <string name="sc_connect_ok">Ulash</string>
     <string name="sc_connect_later">Hozir emas</string>
-    <string name="sc_connect_done">TeleSave hisobingizga ulandi.</string>
+    <string name="sc_connect_done">TeleSave ulandi. Uni istalgan vaqtda Sozlamalar → TeleSave bo\'limidan uzishingiz mumkin.</string>
+    <string name="sc_connect_manage_title">TeleSave ulangan</string>
+    <string name="sc_connect_manage_text">TeleSave hisobingizning chat-botidir. Siz so\'ragan narsani saqlash va hisob buyruqlarini bajarish uchun shaxsiy chatlaringizdagi xabarlarni o\'qiy oladi, javob bera oladi va o\'chira oladi. Profilingizni o\'zgartira olmaydi, sovg\'alaringiz va Yulduzlaringizga tegmaydi.\n\nUzib qo\'ysangiz, darhol to\'xtaydi.</string>
+    <string name="sc_connect_unlink">Uzish</string>
+    <string name="sc_connect_advanced">Chat-bot sozlamalari</string>
+    <string name="sc_connect_unlinked">TeleSave hisobingizdan uzildi.</string>
     <string name="sc_proxy_title">TeleSave proksisi</string>
     <string name="sc_proxy_info">Tarmog‘ingizda Telegram bloklanganda o‘zi ulanadi, bloklanmaganda o‘chadi. O‘zingiz qo‘shgan proksi doim birinchi.</string>
 </resources>

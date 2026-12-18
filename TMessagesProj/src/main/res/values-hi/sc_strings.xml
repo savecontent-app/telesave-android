@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">अभी %1$s आपके खाते से जुड़ा है। TeleSave जोड़ने पर वह बदल जाएगा।</string>
     <string name="sc_connect_ok">जोड़ें</string>
     <string name="sc_connect_later">अभी नहीं</string>
-    <string name="sc_connect_done">TeleSave आपके खाते से जुड़ गया है।</string>
+    <string name="sc_connect_done">TeleSave जुड़ गया। आप इसे कभी भी सेटिंग्स → TeleSave में डिस्कनेक्ट कर सकते हैं।</string>
+    <string name="sc_connect_manage_title">TeleSave जुड़ा हुआ है</string>
+    <string name="sc_connect_manage_text">TeleSave आपके खाते का चैटबॉट है। यह आपकी निजी चैट के संदेश पढ़ सकता है, उनका जवाब दे सकता है और उन्हें हटा सकता है, ताकि आप जो माँगें वह सहेज सके और खाते के कमांड चला सके। यह आपकी प्रोफ़ाइल नहीं बदल सकता और आपके उपहारों या स्टार्स को नहीं छू सकता।\n\nइसे डिस्कनेक्ट करें और यह तुरंत रुक जाएगा।</string>
+    <string name="sc_connect_unlink">डिस्कनेक्ट करें</string>
+    <string name="sc_connect_advanced">चैटबॉट सेटिंग्स</string>
+    <string name="sc_connect_unlinked">TeleSave आपके खाते से डिस्कनेक्ट हो गया।</string>
     <string name="sc_proxy_title">TeleSave प्रॉक्सी</string>
     <string name="sc_proxy_info">जब आपके नेटवर्क पर Telegram ब्लॉक हो तो यह खुद जुड़ जाता है, और जब न हो तो बंद हो जाता है। आप जो प्रॉक्सी खुद जोड़ते हैं वह हमेशा पहले आता है।</string>
 </resources>

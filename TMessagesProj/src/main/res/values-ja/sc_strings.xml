@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">現在 %1$s がアカウントに接続されています。TeleSave を接続すると置き換わります。</string>
     <string name="sc_connect_ok">接続</string>
     <string name="sc_connect_later">今はしない</string>
-    <string name="sc_connect_done">TeleSave がアカウントに接続されました。</string>
+    <string name="sc_connect_done">TeleSave を接続しました。設定 → TeleSave でいつでも解除できます。</string>
+    <string name="sc_connect_manage_title">TeleSave は接続済みです</string>
+    <string name="sc_connect_manage_text">TeleSave はあなたのアカウントのチャットボットです。依頼された内容を保存し、アカウントコマンドを実行するために、個人チャットのメッセージを読み、返信し、削除できます。プロフィールの変更や、ギフト・スターへのアクセスはできません。\n\n接続を解除するとすぐに停止します。</string>
+    <string name="sc_connect_unlink">接続を解除</string>
+    <string name="sc_connect_advanced">チャットボットの設定</string>
+    <string name="sc_connect_unlinked">TeleSave の接続を解除しました。</string>
     <string name="sc_proxy_title">TeleSave プロキシ</string>
     <string name="sc_proxy_info">ネットワークで Telegram がブロックされているときは自動で接続し、そうでないときはオフになります。自分で追加したプロキシが常に優先されます。</string>
 </resources>

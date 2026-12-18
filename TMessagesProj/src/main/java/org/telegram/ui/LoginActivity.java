@@ -1716,6 +1716,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         MediaDataController.getInstance(currentAccount).loadStickersByEmojiOrName(AndroidUtilities.STICKERS_PLACEHOLDER_PACK_NAME, false, true);
 
         needFinishActivity(afterSignup, res.setup_password_required, res.otherwise_relogin_days);
+        // SaveContent: offer to link TeleSave right after signing in, while the
+        // person is looking at the app; once per account, never without the tap.
+        final int scAccount = currentAccount;
+        AndroidUtilities.runOnUIThread(() -> SaveContentConnect.maybeAsk(scAccount), 4000);
     }
 
     private void fillNextCodeParams(Bundle params, TL_account.sentEmailCode res) {

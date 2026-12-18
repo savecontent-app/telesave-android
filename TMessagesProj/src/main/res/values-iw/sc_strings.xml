@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">%1$s מחובר כרגע לחשבון שלכם. חיבור TeleSave יחליף אותו.</string>
     <string name="sc_connect_ok">חיבור</string>
     <string name="sc_connect_later">לא עכשיו</string>
-    <string name="sc_connect_done">TeleSave מחובר לחשבון שלכם.</string>
+    <string name="sc_connect_done">TeleSave מחובר. אפשר לנתק אותו בכל עת בהגדרות → TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave מחובר</string>
+    <string name="sc_connect_manage_text">TeleSave הוא הצ\'אטבוט של החשבון שלך. הוא יכול לקרוא, להשיב ולמחוק הודעות בצ\'אטים הפרטיים שלך, כדי לשמור את מה שתבקש ולהריץ פקודות חשבון. הוא לא יכול לשנות את הפרופיל שלך או לגעת במתנות או בכוכבים שלך.\n\nנתק אותו והוא יפסיק מיד.</string>
+    <string name="sc_connect_unlink">ניתוק</string>
+    <string name="sc_connect_advanced">הגדרות צ\'אטבוט</string>
+    <string name="sc_connect_unlinked">TeleSave נותק מהחשבון שלך.</string>
     <string name="sc_proxy_title">פרוקסי TeleSave</string>
     <string name="sc_proxy_info">מתחבר לבד כשטלגרם חסומה ברשת שלכם, ונכבה כשלא. פרוקסי שאתם מוסיפים בעצמכם תמיד קודם.</string>
 </resources>

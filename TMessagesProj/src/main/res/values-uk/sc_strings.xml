@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">Зараз до вашого акаунта під\'єднано %1$s. Під\'єднання TeleSave замінить його.</string>
     <string name="sc_connect_ok">Під\'єднати</string>
     <string name="sc_connect_later">Не зараз</string>
-    <string name="sc_connect_done">TeleSave під\'єднано до вашого акаунта.</string>
+    <string name="sc_connect_done">TeleSave підключено. Відключити його можна будь-коли: Налаштування → TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave підключено</string>
+    <string name="sc_connect_manage_text">TeleSave — чат-бот вашого акаунта. Він може читати, відповідати й видаляти повідомлення у ваших особистих чатах, щоб зберігати те, що ви просите, і виконувати команди акаунта. Він не може змінювати ваш профіль і не має доступу до подарунків та Зірок.\n\nВідключіть його — і він одразу зупиниться.</string>
+    <string name="sc_connect_unlink">Відключити</string>
+    <string name="sc_connect_advanced">Налаштування чат-бота</string>
+    <string name="sc_connect_unlinked">TeleSave відключено від вашого акаунта.</string>
     <string name="sc_proxy_title">Проксі TeleSave</string>
     <string name="sc_proxy_info">Під\'єднується сам, коли Telegram заблоковано у вашій мережі, і вимикається, коли ні. Проксі, який ви додали самі, завжди має перевагу.</string>
 </resources>

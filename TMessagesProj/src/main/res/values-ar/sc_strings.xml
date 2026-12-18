@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">%1$s مربوط بحسابك الآن. ربط TeleSave سيحلّ محله.</string>
     <string name="sc_connect_ok">ربط</string>
     <string name="sc_connect_later">ليس الآن</string>
-    <string name="sc_connect_done">تم ربط TeleSave بحسابك.</string>
+    <string name="sc_connect_done">تم ربط TeleSave بحسابك. يمكنك فصله في أي وقت من الإعدادات ← TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave مربوط بحسابك</string>
+    <string name="sc_connect_manage_text">TeleSave هو البوت المساعد لحسابك. يستطيع قراءة الرسائل في محادثاتك الخاصة والرد عليها وحذفها، ليحفظ لك ما تطلبه وينفّذ أوامر الحساب. لا يستطيع تغيير ملفك الشخصي ولا التصرف بهداياك أو نجومك.\n\nإذا فصلته يتوقف فوراً.</string>
+    <string name="sc_connect_unlink">فصل الربط</string>
+    <string name="sc_connect_advanced">إعدادات البوت المساعد</string>
+    <string name="sc_connect_unlinked">تم فصل TeleSave عن حسابك.</string>
     <string name="sc_proxy_title">بروكسي TeleSave</string>
     <string name="sc_proxy_info">يتصل بنفسه إذا تيليجرام محجوب بشبكتك، ويطفي إذا مو محجوب. البروكسي اللي تضيفه إنت يبقى أولاً.</string>
 </resources>

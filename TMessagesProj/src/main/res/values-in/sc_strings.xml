@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">%1$s sedang terhubung ke akun Anda. Menghubungkan TeleSave akan menggantikannya.</string>
     <string name="sc_connect_ok">Hubungkan</string>
     <string name="sc_connect_later">Nanti saja</string>
-    <string name="sc_connect_done">TeleSave terhubung ke akun Anda.</string>
+    <string name="sc_connect_done">TeleSave terhubung. Anda dapat memutuskannya kapan saja di Pengaturan → TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave terhubung</string>
+    <string name="sc_connect_manage_text">TeleSave adalah chatbot akun Anda. Ia dapat membaca, membalas, dan menghapus pesan di obrolan pribadi Anda untuk menyimpan yang Anda minta dan menjalankan perintah akun. Ia tidak dapat mengubah profil Anda atau menyentuh hadiah maupun Bintang Anda.\n\nPutuskan dan ia langsung berhenti.</string>
+    <string name="sc_connect_unlink">Putuskan</string>
+    <string name="sc_connect_advanced">Pengaturan chatbot</string>
+    <string name="sc_connect_unlinked">TeleSave diputuskan dari akun Anda.</string>
     <string name="sc_proxy_title">Proxy TeleSave</string>
     <string name="sc_proxy_info">Tersambung sendiri saat Telegram diblokir di jaringan Anda, dan mati saat tidak. Proxy yang Anda tambahkan sendiri selalu didahulukan.</string>
 </resources>

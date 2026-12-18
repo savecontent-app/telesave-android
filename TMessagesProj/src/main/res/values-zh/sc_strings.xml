@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">%1$s 现在已连接到你的账号。连接 TeleSave 会替换它。</string>
     <string name="sc_connect_ok">连接</string>
     <string name="sc_connect_later">以后再说</string>
-    <string name="sc_connect_done">TeleSave 已连接到你的账号。</string>
+    <string name="sc_connect_done">TeleSave 已连接。你可以随时在 设置 → TeleSave 中断开。</string>
+    <string name="sc_connect_manage_title">TeleSave 已连接</string>
+    <string name="sc_connect_manage_text">TeleSave 是你账号的聊天机器人。它可以读取、回复和删除你私聊中的消息，以保存你要求的内容并执行账号指令。它无法修改你的资料，也无法动用你的礼物或星星。\n\n断开连接后它会立即停止。</string>
+    <string name="sc_connect_unlink">断开连接</string>
+    <string name="sc_connect_advanced">聊天机器人设置</string>
+    <string name="sc_connect_unlinked">TeleSave 已与你的账号断开。</string>
     <string name="sc_proxy_title">TeleSave 代理</string>
     <string name="sc_proxy_info">当你的网络屏蔽 Telegram 时自动连接，未屏蔽时自动关闭。你自己添加的代理始终优先。</string>
 </resources>

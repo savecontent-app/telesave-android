@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">%1$s is nu met je account verbonden. Als je TeleSave verbindt, wordt het vervangen.</string>
     <string name="sc_connect_ok">Verbinden</string>
     <string name="sc_connect_later">Niet nu</string>
-    <string name="sc_connect_done">TeleSave is met je account verbonden.</string>
+    <string name="sc_connect_done">TeleSave is gekoppeld. Je kunt het altijd ontkoppelen via Instellingen → TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave is gekoppeld</string>
+    <string name="sc_connect_manage_text">TeleSave is de chatbot van je account. Hij kan berichten in je privéchats lezen, beantwoorden en verwijderen om op te slaan wat je vraagt en accountopdrachten uit te voeren. Hij kan je profiel niet wijzigen en komt niet aan je cadeaus of Sterren.\n\nOntkoppel hem en hij stopt meteen.</string>
+    <string name="sc_connect_unlink">Ontkoppelen</string>
+    <string name="sc_connect_advanced">Chatbot-instellingen</string>
+    <string name="sc_connect_unlinked">TeleSave is ontkoppeld van je account.</string>
     <string name="sc_proxy_title">TeleSave-proxy</string>
     <string name="sc_proxy_info">Verbindt vanzelf als Telegram op je netwerk geblokkeerd is, en gaat uit als dat niet zo is. Een proxy die je zelf toevoegt gaat altijd voor.</string>
 </resources>

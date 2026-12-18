@@ -55,7 +55,12 @@
     <string name="sc_connect_replace">%1$s disambungkan ke akaun anda sekarang. Menyambungkan TeleSave akan menggantikannya.</string>
     <string name="sc_connect_ok">Sambung</string>
     <string name="sc_connect_later">Bukan sekarang</string>
-    <string name="sc_connect_done">TeleSave disambungkan ke akaun anda.</string>
+    <string name="sc_connect_done">TeleSave disambungkan. Anda boleh memutuskannya bila-bila masa di Tetapan → TeleSave.</string>
+    <string name="sc_connect_manage_title">TeleSave disambungkan</string>
+    <string name="sc_connect_manage_text">TeleSave ialah chatbot akaun anda. Ia boleh membaca, membalas dan memadam mesej dalam sembang peribadi anda untuk menyimpan apa yang anda minta dan menjalankan arahan akaun. Ia tidak boleh menukar profil anda atau menyentuh hadiah dan Bintang anda.\n\nPutuskan sambungan dan ia berhenti serta-merta.</string>
+    <string name="sc_connect_unlink">Putuskan sambungan</string>
+    <string name="sc_connect_advanced">Tetapan chatbot</string>
+    <string name="sc_connect_unlinked">Sambungan TeleSave diputuskan daripada akaun anda.</string>
     <string name="sc_proxy_title">Proksi TeleSave</string>
     <string name="sc_proxy_info">Bersambung sendiri apabila Telegram disekat di rangkaian anda, dan mati apabila tidak. Proksi yang anda tambah sendiri sentiasa didahulukan.</string>
 </resources>
