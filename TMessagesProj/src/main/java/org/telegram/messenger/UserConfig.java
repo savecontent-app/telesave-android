@@ -25,8 +25,13 @@ import java.util.Arrays;
 public class UserConfig extends BaseController {
 
     public static int selectedAccount;
-    public final static int MAX_ACCOUNT_DEFAULT_COUNT = 3;
-    public final static int MAX_ACCOUNT_COUNT = 4;
+    // SaveContent: 20 accounts for everyone, Premium or not (the owner,
+    // 2026-12-18). Telegram's 3 (4 with Premium) is this client's own rule;
+    // the servers do not count accounts per device. Default == max, so every
+    // "free slots minus the Premium extra" check subtracts nothing. The
+    // native side (jni/tgnet/Defines.h) must stay at least this + 1.
+    public final static int MAX_ACCOUNT_DEFAULT_COUNT = 20;
+    public final static int MAX_ACCOUNT_COUNT = 20;
 
     private final Object sync = new Object();
     private volatile boolean configLoaded;
@@ -123,7 +128,7 @@ public class UserConfig extends BaseController {
     }
 
     public static int getMaxAccountCount() {
-        return hasPremiumOnAccounts() ? 5 : 3;
+        return MAX_ACCOUNT_COUNT; // SaveContent: same for everyone
     }
 
     public int getNewMessageId() {

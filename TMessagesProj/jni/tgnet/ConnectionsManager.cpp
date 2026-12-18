@@ -6,7 +6,9 @@
  * Copyright Nikolai Kudashov, 2015-2018.
  */
 
+#include <atomic>
 #include <cassert>
+#include <mutex>
 #include <cstdlib>
 #include <sys/eventfd.h>
 #include <unistd.h>
@@ -137,25 +139,25 @@ ConnectionsManager::~ConnectionsManager() {
     pthread_mutex_destroy(&mutex);
 }
 
+// SaveContent: one instance per account slot, made on first use. Upstream had
+// five static ones with every number past 4 falling into the fifth, which
+// would put accounts 5..20 on ONE connection (2026-12-18, 20 accounts).
 ConnectionsManager& ConnectionsManager::getInstance(int32_t instanceNum) {
-    switch (instanceNum) {
-        case 0:
-            static ConnectionsManager instance0(0);
-            return instance0;
-        case 1:
-            static ConnectionsManager instance1(1);
-            return instance1;
-        case 2:
-            static ConnectionsManager instance2(2);
-            return instance2;
-        case 3:
-            static ConnectionsManager instance3(3);
-            return instance3;
-        case 4:
-        default:
-            static ConnectionsManager instance4(4);
-            return instance4;
+    static std::atomic<ConnectionsManager *> instances[MAX_ACCOUNT_COUNT];
+    static std::mutex instancesMutex;
+    if (instanceNum < 0 || instanceNum >= MAX_ACCOUNT_COUNT) {
+        instanceNum = MAX_ACCOUNT_COUNT - 1;
     }
+    ConnectionsManager *instance = instances[instanceNum].load(std::memory_order_acquire);
+    if (instance == nullptr) {
+        std::lock_guard<std::mutex> lock(instancesMutex);
+        instance = instances[instanceNum].load(std::memory_order_relaxed);
+        if (instance == nullptr) {
+            instance = new ConnectionsManager(instanceNum);
+            instances[instanceNum].store(instance, std::memory_order_release);
+        }
+    }
+    return *instance;
 }
 
 int ConnectionsManager::callEvents(int64_t now) {
