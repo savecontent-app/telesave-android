@@ -49,15 +49,29 @@ public class SaveContentSettingsActivity extends UniversalFragment implements No
         }
     }
 
+    // Asking for the state can answer at once, and the answer posts
+    // updatedChatbot, which lands back here: without this guard that was an
+    // endless loop and a StackOverflowError on opening the page (users of
+    // 13.4.6.12 hit it, 2026-12-18).
+    private boolean refreshing;
+
     private void refreshConnect() {
-        SaveContentConnect.state(currentAccount, (state, bot, other) -> {
-            if (state != connectState) {
-                connectState = state;
-                if (listView != null && listView.adapter != null) {
-                    listView.adapter.update(true);
+        if (refreshing) {
+            return;
+        }
+        refreshing = true;
+        try {
+            SaveContentConnect.state(currentAccount, (state, bot, other) -> {
+                if (state != connectState) {
+                    connectState = state;
+                    if (listView != null && listView.adapter != null) {
+                        listView.adapter.update(true);
+                    }
                 }
-            }
-        });
+            });
+        } finally {
+            refreshing = false;
+        }
     }
 
     // Row id → the switch it controls (index = id - 1).

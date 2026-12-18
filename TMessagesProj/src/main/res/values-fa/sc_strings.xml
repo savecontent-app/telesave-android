@@ -57,7 +57,7 @@
     <string name="sc_connect_later">حالا نه</string>
     <string name="sc_connect_done">TeleSave متصل شد. هر وقت خواستید می‌توانید از تنظیمات ← TeleSave قطعش کنید.</string>
     <string name="sc_connect_manage_title">TeleSave متصل است</string>
-    <string name="sc_connect_manage_text">TeleSave ربات گفتگوی حساب شماست. می‌تواند پیام‌های چت‌های خصوصی شما را بخواند، به آن‌ها پاسخ دهد و حذفشان کند تا آنچه می‌خواهید را ذخیره کند و دستورهای حساب را اجرا کند. نمی‌تواند پروفایل شما را تغییر دهد یا به هدیه‌ها و ستاره‌های شما دست بزند.\n\nاگر قطعش کنید، فوراً متوقف می‌شود.</string>
+    <string name="sc_connect_manage_text">ربات گفتگوی حساب شما TeleSave است. می‌تواند پیام‌های چت‌های خصوصی شما را بخواند، به آن‌ها پاسخ دهد و حذفشان کند تا آنچه می‌خواهید را ذخیره کند و دستورهای حساب را اجرا کند. نمی‌تواند پروفایل شما را تغییر دهد یا به هدیه‌ها و ستاره‌های شما دست بزند.\n\nاگر قطعش کنید، فوراً متوقف می‌شود.</string>
     <string name="sc_connect_unlink">قطع اتصال</string>
     <string name="sc_connect_advanced">تنظیمات ربات گفتگو</string>
     <string name="sc_connect_unlinked">اتصال TeleSave از حساب شما قطع شد.</string>
